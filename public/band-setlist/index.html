@@ -50,7 +50,10 @@ pre{background:var(--code);border:1px solid var(--line);border-radius:8px;paddin
 ul{padding-left:20px;margin:6px 0}
 li{margin:3px 0}
 .metro{display:flex;align-items:center;gap:10px;flex-wrap:wrap;background:var(--code);border:1px solid var(--line);border-radius:10px;padding:10px 12px;margin:6px 0 4px}
-.metro button{font:inherit;font-weight:600;background:var(--accent);color:#fff;border:0;border-radius:8px;padding:6px 14px;cursor:pointer;min-width:84px}
+.metro button{font:inherit;font-size:.88rem;font-weight:600;background:var(--card);color:var(--ink);border:1px solid var(--line);border-radius:8px;padding:4px 12px;cursor:pointer;min-width:84px}
+.metro .mlabel{font-size:.8rem;font-weight:600;color:var(--muted);text-transform:uppercase;letter-spacing:.05em}
+.seek.bigplay{display:block;width:100%;font-size:1.1rem;font-weight:700;background:var(--accent);color:#fff;border:0;border-radius:10px;padding:14px 18px;margin:4px 0 10px;text-align:left}
+.seek.bigplay:hover{filter:brightness(1.08)}
 .metro input[type=number]{width:70px;font:inherit;padding:4px 6px;border:1px solid var(--line);border-radius:6px;background:var(--card);color:var(--ink)}
 .metro label{font-size:.88rem;color:var(--muted);display:flex;align-items:center;gap:6px}
 .dots{display:flex;gap:5px}
@@ -61,6 +64,9 @@ li{margin:3px 0}
 .check input{margin-top:5px;accent-color:var(--accent)}
 footer{color:var(--muted);font-size:.85rem;margin-top:30px}
 .themebtn{float:right;font:inherit;font-size:.85rem;background:var(--card);color:var(--ink);border:1px solid var(--line);border-radius:8px;padding:4px 10px;cursor:pointer}
+section.song.highlight{border:2px solid var(--accent);box-shadow:0 0 0 4px var(--accent-soft)}
+.badge{display:inline-block;background:var(--accent);color:#fff;font-size:.75rem;font-weight:700;text-transform:uppercase;letter-spacing:.06em;border-radius:6px;padding:2px 8px;margin-bottom:6px}
+.seek{margin:2px 4px 2px 0}
 .vid{margin:4px 0 12px}.vid audio{width:100%;display:block}.vid video{width:100%;max-height:420px;background:#000;border-radius:10px;display:block}.vid small{color:var(--muted)}
 @media print{nav,.metro,.themebtn{display:none}section.song{break-inside:avoid-page;border:0}body{background:#fff}}
 </style>
@@ -70,12 +76,13 @@ footer{color:var(--muted);font-size:.85rem;margin-top:30px}
 <header>
 <button class="themebtn" id="themebtn">Theme</button>
 <h1>Band Setlist Guide</h1>
-<p>Tempos, chords and structure for all 9 songs. Analysed from our rehearsal recordings, 25 October – 2 November 2026.</p>
+<p>Tempo, feel and timing for every song and rehearsal. Rhythm only, measured from our rehearsal recordings.</p>
 <p><b>Our sound:</b> rap-rock / punk crossover. Live-band hip-hop covers (Balkan rap) played with power chords, plus straight punk rock.</p>
 </header>
 
 <nav>
 <a href="#overview">Overview</a>
+<a href="#rege29">★ Reggae skank 29 Nov</a>
 <a href="#r21nov">Rehearsal 21 Nov</a>
 <a href="#r14nov">Rehearsal 14 Nov</a>
 <a href="#r9nov">Rehearsal 9 Nov</a>
@@ -98,19 +105,59 @@ footer{color:var(--muted);font-size:.85rem;margin-top:30px}
 <p class="sub">Each song has a built-in metronome below. Tap it and play along.</p>
 <div class="tablewrap">
 <table class="over">
-<tr><th>Song</th><th>Tempo</th><th>Feel</th><th>Chords</th><th>Watch out</th></tr>
-<tr><td>1. Funky (title TBC)</td><td>123 BPM</td><td>Funk, straight 16ths</td><td>B vamp, then E with a bluesy G</td><td>Steady tempo; keep the 16ths tight</td></tr>
-<tr><td>2. Sedam osmina</td><td>128 BPM</td><td>4/4, syncopated</td><td>G / D with chromatic G#, D#</td><td>Lock the accents with the kick</td></tr>
-<tr><td>3. Mi smo najjači</td><td>76 BPM</td><td>Straight, heavy</td><td>D5/A5 (distorted)</td><td>Stray D#/Eb in A5 part</td></tr>
-<tr><td>4. Paranoja (Prti Bee Gee)</td><td>74 BPM</td><td>Swung, hip-hop</td><td>C5/D5, G5/A5</td><td>We drag in the middle</td></tr>
-<tr><td>5. Mala je luda</td><td>123 BPM</td><td>Straight, steady</td><td>A drone + chromatic line</td><td>Keys ~30 cents flat</td></tr>
-<tr><td>6. Letnji je dan, a ja sam sam, nagudran</td><td>160 BPM</td><td>Punk, driving</td><td>C5 G5 A5 F5</td><td>We rush up to 170</td></tr>
-<tr><td>7. New song (title TBC)</td><td>133 BPM</td><td>Straight, dark</td><td>A Phrygian, A–G–F–E descent</td><td>Keys ~30 cents flat; creeps to 136</td></tr>
-<tr><td>8. New song #2 (title TBC)</td><td>77 BPM</td><td>Heavy half-time</td><td>A drone + G#/Bb, ends on E</td><td>Same guitar as Mala je luda; keys ~18 cents flat</td></tr>
-<tr><td>9. New song #3 (title TBC)</td><td>72 BPM</td><td>Hip-hop, straight</td><td>A/D power chords + Bb/Eb</td><td>Close to Najjači; keys ~23 cents flat</td></tr>
+<tr><th>Song</th><th>Tempo</th><th>Feel</th><th>Watch out</th></tr>
+<tr><td>1. Funky (title TBC)</td><td>123 BPM</td><td>Funk, straight 16ths</td><td>Steady tempo; keep the 16ths tight</td></tr>
+<tr><td>2. Sedam osmina</td><td>128 BPM</td><td>4/4, syncopated</td><td>Lock the accents with the kick</td></tr>
+<tr><td>3. Mi smo najjači</td><td>76 BPM</td><td>Straight, heavy</td><td>Steady at 76, keep it</td></tr>
+<tr><td>4. Paranoja (Prti Bee Gee)</td><td>74 BPM</td><td>Swung, hip-hop</td><td>We drag in the middle</td></tr>
+<tr><td>5. Mala je luda</td><td>123 BPM</td><td>Straight, steady</td><td>Steady, no drift</td></tr>
+<tr><td>6. Letnji je dan, a ja sam sam, nagudran</td><td>160 BPM</td><td>Punk, driving</td><td>We rush up to 170</td></tr>
+<tr><td>7. New song (title TBC)</td><td>133 BPM</td><td>Straight, dark</td><td>Creeps to 136</td></tr>
+<tr><td>8. New song #2 (title TBC)</td><td>77 BPM</td><td>Heavy half-time</td><td>First half wobbles; second half locked</td></tr>
+<tr><td>9. New song #3 (title TBC)</td><td>72 BPM</td><td>Hip-hop, straight</td><td>Creeps up at the very end</td></tr>
 </table>
 </div>
-<div class="note">Mi smo najjači and Paranoja have almost the same tempo and chords. Keep them apart by <b>feel</b>: Najjači is straight, hard and distorted; Paranoja is swung, laid-back and clean. Same story for the newer pairs: New song #2 shares Mala je luda's guitar part, and New song #3 sits on the same A/D chords as Najjači. Use tempo and feel to tell them apart (table above).</div>
+<div class="note">Mi smo najjači (76), Paranoja (74), New song #2 (77) and New song #3 (72) sit at almost the same tempo. Keep them apart by <b>feel</b>: Najjači is straight and hard, Paranoja is swung and laid-back, New song #2 is heavy half-time, New song #3 is straight hip-hop.</div>
+</section>
+
+<!-- REGGAE SKANK 29 NOV (highlight) -->
+<section class="song highlight" id="rege29">
+<span class="badge">Highlight</span>
+<h2>Reggae skank: rehearsal 29 Nov</h2>
+<p class="sub">36-minute rehearsal. The moment to hear is around <b>16:20–18:20</b>, where the guitar skank locks in.</p>
+<button class="seek bigplay" data-a="g1" data-t="980">▶ Play the skank (from 16:20)</button>
+<div class="vid"><audio id="g1" controls preload="metadata" src="videos/rege-skank.m4a"></audio><small><a href="videos/rege-skank.m4a">open file</a></small></div>
+<p>
+<button class="seek" data-a="g1" data-t="960">▶ 16:00 just before</button>
+<button class="seek" data-a="g1" data-t="1020">▶ 17:00</button>
+<button class="seek" data-a="g1" data-t="1080">▶ 18:00</button>
+</p>
+<div class="facts">
+<span class="chip">Groove <b>~76–80 BPM</b></span>
+<span class="chip">Pulse after 16:20 <b>~152–160</b></span>
+<span class="chip">Skank <b>on the offbeat</b></span>
+</div>
+<div class="metro" data-bpm="78"></div>
+<h3>What changes at 16:20</h3>
+<ul>
+<li>Up to 16:10 the band's pulse is about one hit every 0.7–0.8 s (~78–86 BPM), mostly the drums on the beat.</li>
+<li>From ~16:20 a second layer of short hits appears <b>between</b> the drum beats, so the pulse doubles to ~155. That's the skank.</li>
+<li>Those chops land roughly <b>half a beat after the kick</b>: on the offbeat, where a skank should be.</li>
+</ul>
+<h3>Is it on 2 and 4?</h3>
+<p>Yes, if you count fast. It's the same spot, counted two ways:</p>
+<pre>
+slow count (78):  1   &   2   &   3   &   4   &
+fast count (156): 1   2   3   4   1   2   3   4
+drums:            K       S       K       S
+skank:                X       X       X       X
+</pre>
+<ul>
+<li>Counting fast (1-2-3-4 at ~156), the skank is on <b>2 and 4</b>.</li>
+<li>Counting slow (1-2-3-4 at ~78, the reggae way), the skank is on every <b>"&"</b>. Most reggae players count it this way.</li>
+<li>Small thing: the chops tend to land slightly <b>early</b> (a bit before the exact midpoint). Lay back a touch; reggae sits behind the beat.</li>
+</ul>
+<div class="note">Measured from a phone recording of the full band. The snare and hi-hat share the guitar's frequency range, so play 16:20 and 17:00 against the metronome above (78, the skank on the "&") to confirm by ear.</div>
 </section>
 
 <!-- REHEARSAL 21-22 NOV -->
@@ -124,49 +171,49 @@ footer{color:var(--muted);font-size:.85rem;margin-top:30px}
 <p class="sub">The main session, several songs back to back.</p>
 <div class="vid"><audio id="u1" controls preload="metadata" src="videos/r21nov-1-proba-21.m4a"></audio><small><a href="videos/r21nov-1-proba-21.m4a">open file</a></small></div>
 <div class="tablewrap"><table class="over">
-<tr><th>Jump to</th><th>Tempo</th><th>Key / notes</th><th>Notes</th></tr>
-<tr><td><button class="seek" data-a="u1" data-t="40">▶ 0:40–2:10</button></td><td>~161 BPM</td><td>A minor</td><td>Short starts</td></tr>
-<tr><td><button class="seek" data-a="u1" data-t="210">▶ 3:30–11:40</button></td><td>~86 BPM</td><td>A minor</td><td>Long take</td></tr>
-<tr><td><button class="seek" data-a="u1" data-t="750">▶ 12:30–15:30</button></td><td>~161 BPM</td><td>A</td><td></td></tr>
-<tr><td><button class="seek" data-a="u1" data-t="950">▶ 15:50–19:20</button></td><td>~161 BPM</td><td>E</td><td></td></tr>
-<tr><td><button class="seek" data-a="u1" data-t="1180">▶ 19:40–26:40</button></td><td>~129 BPM</td><td>A minor</td><td>Long take</td></tr>
-<tr><td><button class="seek" data-a="u1" data-t="1660">▶ 27:40–29:50</button></td><td>~161 BPM</td><td>A</td><td></td></tr>
-<tr><td><button class="seek" data-a="u1" data-t="1810">▶ 30:10–31:30</button></td><td>~86 BPM</td><td>A minor</td><td></td></tr>
-<tr><td><button class="seek" data-a="u1" data-t="1920">▶ 32:00–35:30</button></td><td>~86 BPM</td><td>F</td><td></td></tr>
+<tr><th>Jump to</th><th>Tempo</th><th>Notes</th></tr>
+<tr><td><button class="seek" data-a="u1" data-t="40">▶ 0:40–2:10</button></td><td>~161 BPM</td><td>Short starts</td></tr>
+<tr><td><button class="seek" data-a="u1" data-t="210">▶ 3:30–11:40</button></td><td>~86 BPM</td><td>Long take</td></tr>
+<tr><td><button class="seek" data-a="u1" data-t="750">▶ 12:30–15:30</button></td><td>~161 BPM</td><td></td></tr>
+<tr><td><button class="seek" data-a="u1" data-t="950">▶ 15:50–19:20</button></td><td>~161 BPM</td><td></td></tr>
+<tr><td><button class="seek" data-a="u1" data-t="1180">▶ 19:40–26:40</button></td><td>~129 BPM</td><td>Long take</td></tr>
+<tr><td><button class="seek" data-a="u1" data-t="1660">▶ 27:40–29:50</button></td><td>~161 BPM</td><td></td></tr>
+<tr><td><button class="seek" data-a="u1" data-t="1810">▶ 30:10–31:30</button></td><td>~86 BPM</td><td></td></tr>
+<tr><td><button class="seek" data-a="u1" data-t="1920">▶ 32:00–35:30</button></td><td>~86 BPM</td><td></td></tr>
 </table></div>
 <h3>Voice memo (11 min)</h3>
 <p class="sub">Mostly one long groove.</p>
 <div class="vid"><audio id="u2" controls preload="metadata" src="videos/r21nov-2-voice.m4a"></audio><small><a href="videos/r21nov-2-voice.m4a">open file</a></small></div>
 <div class="tablewrap"><table class="over">
-<tr><th>Jump to</th><th>Tempo</th><th>Key / notes</th><th>Notes</th></tr>
-<tr><td><button class="seek" data-a="u2" data-t="0">▶ 0:00–8:40</button></td><td>~86 BPM</td><td>A minor</td><td></td></tr>
-<tr><td><button class="seek" data-a="u2" data-t="540">▶ 9:00–9:30</button></td><td>fast</td><td>B</td><td>Short burst</td></tr>
-<tr><td><button class="seek" data-a="u2" data-t="590">▶ 9:50–11:10</button></td><td>~86 BPM</td><td>G# minor</td><td>Half step below the A minor groove; check tuning</td></tr>
+<tr><th>Jump to</th><th>Tempo</th><th>Notes</th></tr>
+<tr><td><button class="seek" data-a="u2" data-t="0">▶ 0:00–8:40</button></td><td>~86 BPM</td><td></td></tr>
+<tr><td><button class="seek" data-a="u2" data-t="540">▶ 9:00–9:30</button></td><td>fast</td><td>Short burst</td></tr>
+<tr><td><button class="seek" data-a="u2" data-t="590">▶ 9:50–11:10</button></td><td>~86 BPM</td><td></td></tr>
 </table></div>
 <h3>Proba (10 min)</h3>
 <div class="vid"><audio id="u3" controls preload="metadata" src="videos/r21nov-3-proba.m4a"></audio><small><a href="videos/r21nov-3-proba.m4a">open file</a></small></div>
 <div class="tablewrap"><table class="over">
-<tr><th>Jump to</th><th>Tempo</th><th>Key / notes</th><th>Notes</th></tr>
-<tr><td><button class="seek" data-a="u3" data-t="40">▶ 0:40–3:30</button></td><td>~161 BPM</td><td>A</td><td></td></tr>
-<tr><td><button class="seek" data-a="u3" data-t="230">▶ 3:50–9:40</button></td><td>~161 BPM</td><td>A minor</td><td></td></tr>
+<tr><th>Jump to</th><th>Tempo</th><th>Notes</th></tr>
+<tr><td><button class="seek" data-a="u3" data-t="40">▶ 0:40–3:30</button></td><td>~161 BPM</td><td></td></tr>
+<tr><td><button class="seek" data-a="u3" data-t="230">▶ 3:50–9:40</button></td><td>~161 BPM</td><td></td></tr>
 </table></div>
 <h3>Psihodelija (51 min)</h3>
 <p class="sub">Long jam session.</p>
 <div class="vid"><audio id="u4" controls preload="metadata" src="videos/r21nov-4-psihodelija.m4a"></audio><small><a href="videos/r21nov-4-psihodelija.m4a">open file</a></small></div>
 <div class="tablewrap"><table class="over">
-<tr><th>Jump to</th><th>Tempo</th><th>Key / notes</th><th>Notes</th></tr>
-<tr><td><button class="seek" data-a="u4" data-t="0">▶ 0:00–2:40</button></td><td>fast</td><td>E</td><td></td></tr>
-<tr><td><button class="seek" data-a="u4" data-t="190">▶ 3:10–7:30</button></td><td>~129 BPM</td><td>A minor</td><td></td></tr>
-<tr><td><button class="seek" data-a="u4" data-t="470">▶ 7:50–13:10</button></td><td>~144 BPM</td><td>D</td><td></td></tr>
-<tr><td><button class="seek" data-a="u4" data-t="810">▶ 13:30–16:20</button></td><td>~129 BPM</td><td>A</td><td></td></tr>
-<tr><td><button class="seek" data-a="u4" data-t="1000">▶ 16:40–19:00</button></td><td>~144 BPM</td><td>E</td><td></td></tr>
-<tr><td><button class="seek" data-a="u4" data-t="1190">▶ 19:50–25:30</button></td><td>~129 BPM</td><td>E minor</td><td></td></tr>
-<tr><td><button class="seek" data-a="u4" data-t="1550">▶ 25:50–31:30</button></td><td>~144 BPM</td><td>A</td><td></td></tr>
-<tr><td><button class="seek" data-a="u4" data-t="1910">▶ 31:50–40:30</button></td><td>~144 BPM</td><td>A minor</td><td>Longest jam</td></tr>
-<tr><td><button class="seek" data-a="u4" data-t="2710">▶ 45:10–51:20</button></td><td>~81 BPM</td><td>A</td><td></td></tr>
+<tr><th>Jump to</th><th>Tempo</th><th>Notes</th></tr>
+<tr><td><button class="seek" data-a="u4" data-t="0">▶ 0:00–2:40</button></td><td>fast</td><td></td></tr>
+<tr><td><button class="seek" data-a="u4" data-t="190">▶ 3:10–7:30</button></td><td>~129 BPM</td><td></td></tr>
+<tr><td><button class="seek" data-a="u4" data-t="470">▶ 7:50–13:10</button></td><td>~144 BPM</td><td></td></tr>
+<tr><td><button class="seek" data-a="u4" data-t="810">▶ 13:30–16:20</button></td><td>~129 BPM</td><td></td></tr>
+<tr><td><button class="seek" data-a="u4" data-t="1000">▶ 16:40–19:00</button></td><td>~144 BPM</td><td></td></tr>
+<tr><td><button class="seek" data-a="u4" data-t="1190">▶ 19:50–25:30</button></td><td>~129 BPM</td><td></td></tr>
+<tr><td><button class="seek" data-a="u4" data-t="1550">▶ 25:50–31:30</button></td><td>~144 BPM</td><td></td></tr>
+<tr><td><button class="seek" data-a="u4" data-t="1910">▶ 31:50–40:30</button></td><td>~144 BPM</td><td>Longest jam</td></tr>
+<tr><td><button class="seek" data-a="u4" data-t="2710">▶ 45:10–51:20</button></td><td>~81 BPM</td><td></td></tr>
 </table></div>
 <h3>Psihodelija, part 1 (2 min) and part 2 (5 min)</h3>
-<p class="sub">Both ~81 BPM. Part 1 is in A minor and part 2 in A.</p>
+<p class="sub">Both ~81 BPM.</p>
 <div class="vid"><audio id="u5" controls preload="metadata" src="videos/r21nov-5-psihodelija-1.m4a"></audio><small><a href="videos/r21nov-5-psihodelija-1.m4a">open file</a></small></div>
 <div class="vid"><audio id="u6" controls preload="metadata" src="videos/r21nov-6-psihodelija-2.m4a"></audio><small><a href="videos/r21nov-6-psihodelija-2.m4a">open file</a></small></div>
 <h3>Drums: Filip (83 s)</h3>
@@ -183,107 +230,106 @@ footer{color:var(--muted);font-size:.85rem;margin-top:30px}
 <h3>Video clip 1 (4 s)</h3>
 <p class="sub">Very short, sits on G.</p>
 <div class="vid"><video controls preload="metadata" playsinline src="videos/r14nov-clip-1.mp4"></video><small><a href="videos/r14nov-clip-1.mp4">open file</a></small></div>
-<div class="facts"><span class="chip">Notes <b>G</b></span></div>
+<div class="facts"></div>
 <h3>Video clip 2 (27 s)</h3>
 <p class="sub">Keys in shot.</p>
 <div class="vid"><video controls preload="metadata" playsinline src="videos/r14nov-clip-2.mp4"></video><small><a href="videos/r14nov-clip-2.mp4">open file</a></small></div>
-<div class="facts"><span class="chip">Notes <b>A / F# / G</b></span><span class="chip">Tempo <b>unclear</b></span></div>
+<div class="facts"><span class="chip">Tempo <b>unclear</b></span></div>
 <h3>Toske (24 min)</h3>
 <p class="sub">Several songs back to back.</p>
 <div class="vid"><audio id="t1" controls preload="metadata" src="videos/r14nov-toske.m4a"></audio><small><a href="videos/r14nov-toske.m4a">open file</a></small></div>
 <div class="tablewrap"><table class="over">
-<tr><th>Jump to</th><th>Tempo</th><th>Key / notes</th><th>Notes</th></tr>
-<tr><td><button class="seek" data-a="t1" data-t="310">▶ 5:10–7:00</button></td><td>~131 BPM</td><td>A + Bb / G#</td><td>A Phrygian sound, like New song (7)</td></tr>
-<tr><td><button class="seek" data-a="t1" data-t="520">▶ 8:40–12:40</button></td><td>~152 (or 76) BPM</td><td>D / Eb</td><td>Half-step D–Eb riff</td></tr>
-<tr><td><button class="seek" data-a="t1" data-t="760">▶ 12:40–16:50</button></td><td>~136 BPM</td><td>B / D / F# / G#</td><td>B minor area</td></tr>
-<tr><td><button class="seek" data-a="t1" data-t="1030">▶ 17:10–20:30</button></td><td>~162 (or 81) BPM</td><td>Eb / D</td><td>Half-step riff again</td></tr>
-<tr><td><button class="seek" data-a="t1" data-t="1230">▶ 20:30–23:50</button></td><td>~146 (or 73) BPM</td><td>Eb / B / G#</td><td></td></tr>
+<tr><th>Jump to</th><th>Tempo</th><th>Notes</th></tr>
+<tr><td><button class="seek" data-a="t1" data-t="310">▶ 5:10–7:00</button></td><td>~131 BPM</td><td>Same tempo as New song (7)</td></tr>
+<tr><td><button class="seek" data-a="t1" data-t="520">▶ 8:40–12:40</button></td><td>~152 (or 76) BPM</td><td></td></tr>
+<tr><td><button class="seek" data-a="t1" data-t="760">▶ 12:40–16:50</button></td><td>~136 BPM</td><td></td></tr>
+<tr><td><button class="seek" data-a="t1" data-t="1030">▶ 17:10–20:30</button></td><td>~162 (or 81) BPM</td><td></td></tr>
+<tr><td><button class="seek" data-a="t1" data-t="1230">▶ 20:30–23:50</button></td><td>~146 (or 73) BPM</td><td></td></tr>
 </table></div>
 <h3>Snimak Pera Toske (30 min)</h3>
 <p class="sub">Long session recording.</p>
 <div class="vid"><audio id="t2" controls preload="metadata" src="videos/r14nov-snimak.m4a"></audio><small><a href="videos/r14nov-snimak.m4a">open file</a></small></div>
 <div class="tablewrap"><table class="over">
-<tr><th>Jump to</th><th>Tempo</th><th>Key / notes</th><th>Notes</th></tr>
-<tr><td><button class="seek" data-a="t2" data-t="0">▶ 0:00–4:30</button></td><td>unclear</td><td>B / C</td><td></td></tr>
-<tr><td><button class="seek" data-a="t2" data-t="270">▶ 4:30–9:00</button></td><td>unclear</td><td>A / C / Bb</td><td></td></tr>
-<tr><td><button class="seek" data-a="t2" data-t="570">▶ 9:30–14:30</button></td><td>~140 BPM</td><td>E / B / A</td><td></td></tr>
-<tr><td><button class="seek" data-a="t2" data-t="870">▶ 14:30–19:30</button></td><td>~128 BPM</td><td>C / E / F</td><td></td></tr>
-<tr><td><button class="seek" data-a="t2" data-t="1170">▶ 19:30–24:30</button></td><td>~131 BPM</td><td>C / B / E</td><td></td></tr>
-<tr><td><button class="seek" data-a="t2" data-t="1470">▶ 24:30–29:50</button></td><td>~129 BPM</td><td>G / B / E</td><td></td></tr>
+<tr><th>Jump to</th><th>Tempo</th><th>Notes</th></tr>
+<tr><td><button class="seek" data-a="t2" data-t="0">▶ 0:00–4:30</button></td><td>unclear</td><td></td></tr>
+<tr><td><button class="seek" data-a="t2" data-t="270">▶ 4:30–9:00</button></td><td>unclear</td><td></td></tr>
+<tr><td><button class="seek" data-a="t2" data-t="570">▶ 9:30–14:30</button></td><td>~140 BPM</td><td></td></tr>
+<tr><td><button class="seek" data-a="t2" data-t="870">▶ 14:30–19:30</button></td><td>~128 BPM</td><td></td></tr>
+<tr><td><button class="seek" data-a="t2" data-t="1170">▶ 19:30–24:30</button></td><td>~131 BPM</td><td></td></tr>
+<tr><td><button class="seek" data-a="t2" data-t="1470">▶ 24:30–29:50</button></td><td>~129 BPM</td><td></td></tr>
 </table></div>
 <h3>Pera solo (14 min)</h3>
-<p class="sub">Solo takes over the band, mostly around G#/A.</p>
+<p class="sub">Solo takes over the band.</p>
 <div class="vid"><audio id="t3" controls preload="metadata" src="videos/r14nov-pera.m4a"></audio><small><a href="videos/r14nov-pera.m4a">open file</a></small></div>
 <div class="tablewrap"><table class="over">
-<tr><th>Jump to</th><th>Tempo</th><th>Key / notes</th><th>Notes</th></tr>
-<tr><td><button class="seek" data-a="t3" data-t="0">▶ 0:00–2:30</button></td><td>~126 BPM</td><td>G# / B / A</td><td></td></tr>
-<tr><td><button class="seek" data-a="t3" data-t="240">▶ 4:00–6:00</button></td><td>~138 BPM</td><td>G# / A / Bb</td><td>Half-step colour</td></tr>
-<tr><td><button class="seek" data-a="t3" data-t="380">▶ 6:20–10:00</button></td><td>~132 BPM</td><td>G# / G / B</td><td></td></tr>
-<tr><td><button class="seek" data-a="t3" data-t="600">▶ 10:00–13:30</button></td><td>~130 BPM</td><td>G# / A / Bb</td><td></td></tr>
+<tr><th>Jump to</th><th>Tempo</th><th>Notes</th></tr>
+<tr><td><button class="seek" data-a="t3" data-t="0">▶ 0:00–2:30</button></td><td>~126 BPM</td><td></td></tr>
+<tr><td><button class="seek" data-a="t3" data-t="240">▶ 4:00–6:00</button></td><td>~138 BPM</td><td></td></tr>
+<tr><td><button class="seek" data-a="t3" data-t="380">▶ 6:20–10:00</button></td><td>~132 BPM</td><td></td></tr>
+<tr><td><button class="seek" data-a="t3" data-t="600">▶ 10:00–13:30</button></td><td>~130 BPM</td><td></td></tr>
 </table></div>
 <h3>Alexandris solo (5.5 min)</h3>
 <p class="sub">Solo take.</p>
 <div class="vid"><audio id="t4" controls preload="metadata" src="videos/r14nov-alexandris.m4a"></audio><small><a href="videos/r14nov-alexandris.m4a">open file</a></small></div>
 <div class="tablewrap"><table class="over">
-<tr><th>Jump to</th><th>Tempo</th><th>Key / notes</th><th>Notes</th></tr>
-<tr><td><button class="seek" data-a="t4" data-t="40">▶ 0:40–2:45</button></td><td>unclear</td><td>D / A / B</td><td></td></tr>
-<tr><td><button class="seek" data-a="t4" data-t="165">▶ 2:45–4:50</button></td><td>~132 BPM</td><td>Eb / G# / E</td><td></td></tr>
+<tr><th>Jump to</th><th>Tempo</th><th>Notes</th></tr>
+<tr><td><button class="seek" data-a="t4" data-t="40">▶ 0:40–2:45</button></td><td>unclear</td><td></td></tr>
+<tr><td><button class="seek" data-a="t4" data-t="165">▶ 2:45–4:50</button></td><td>~132 BPM</td><td></td></tr>
 </table></div>
 <h3>Synth (20 min)</h3>
 <p class="sub">Synth-led session.</p>
 <div class="vid"><audio id="t5" controls preload="metadata" src="videos/r14nov-synth.m4a"></audio><small><a href="videos/r14nov-synth.m4a">open file</a></small></div>
 <div class="tablewrap"><table class="over">
-<tr><th>Jump to</th><th>Tempo</th><th>Key / notes</th><th>Notes</th></tr>
-<tr><td><button class="seek" data-a="t5" data-t="140">▶ 2:20–3:40</button></td><td>~136 BPM</td><td>B / D / E</td><td></td></tr>
-<tr><td><button class="seek" data-a="t5" data-t="240">▶ 4:00–12:50</button></td><td>~142 BPM</td><td>D / B / C, chromatic</td><td>Long chromatic jam</td></tr>
-<tr><td><button class="seek" data-a="t5" data-t="790">▶ 13:10–16:30</button></td><td>~150 (or 75) BPM</td><td>Eb / D</td><td>Half-step riff</td></tr>
-<tr><td><button class="seek" data-a="t5" data-t="990">▶ 16:30–19:50</button></td><td>~138 BPM</td><td>Eb / D / E</td><td></td></tr>
+<tr><th>Jump to</th><th>Tempo</th><th>Notes</th></tr>
+<tr><td><button class="seek" data-a="t5" data-t="140">▶ 2:20–3:40</button></td><td>~136 BPM</td><td></td></tr>
+<tr><td><button class="seek" data-a="t5" data-t="240">▶ 4:00–12:50</button></td><td>~142 BPM</td><td>Long jam</td></tr>
+<tr><td><button class="seek" data-a="t5" data-t="790">▶ 13:10–16:30</button></td><td>~150 (or 75) BPM</td><td></td></tr>
+<tr><td><button class="seek" data-a="t5" data-t="990">▶ 16:30–19:50</button></td><td>~138 BPM</td><td></td></tr>
 </table></div>
 <h3>Voice memo (2 min)</h3>
-<p class="sub">Short idea, ~145 (or 72) BPM, around Bb / F.</p>
+<p class="sub">Short idea, ~145 (or 72) BPM.</p>
 <div class="vid"><audio id="t6" controls preload="metadata" src="videos/r14nov-voice.m4a"></audio><small><a href="videos/r14nov-voice.m4a">open file</a></small></div>
-<div class="note">Several of the 14 Nov recordings measure about <b>30 cents flat</b> (Toske from 12:40, Pera solo, Alexandris solo, video clip 2). The keyboard's master tune has probably slipped again. Check it is on A440.</div>
 </section>
 
 <!-- REHEARSAL 9 NOV -->
 <section class="song" id="r9nov">
 <h2>Rehearsal 9 Nov</h2>
-<p class="sub">Three full recordings. Tap a time to jump there. The "Probably" column is matched by tempo and key against the songs below, so confirm it by ear.</p>
+<p class="sub">Three full recordings. Tap a time to jump there. The "Probably" column is matched by tempo and feel against the songs below, so confirm it by ear.</p>
 <h3>Proba (46 min)</h3>
-<p class="sub">Long session: a new song in G#/Ab, several known songs, and a long C-major jam at the end.</p>
+<p class="sub">Long session: a possible new song, several known songs, and a long jam at the end.</p>
 <div class="vid"><audio id="r1" controls preload="metadata" src="videos/r9nov-1-proba.m4a"></audio><small><a href="videos/r9nov-1-proba.m4a">open file</a></small></div>
 <div class="tablewrap"><table class="over">
-<tr><th>Jump to</th><th>Tempo</th><th>Key / notes</th><th>Probably</th></tr>
-<tr><td><button class="seek" data-a="r1" data-t="0">▶ 0:00–6:00</button></td><td>~92–96 BPM</td><td>G# / D# (Ab)</td><td><b>New?</b> Nothing else on our list is in G#/Ab</td></tr>
-<tr><td><button class="seek" data-a="r1" data-t="520">▶ 8:40–9:40</button></td><td>unclear</td><td>D / A</td><td>Short try, possibly Mi smo najjači</td></tr>
-<tr><td><button class="seek" data-a="r1" data-t="610">▶ 10:10–13:30</button></td><td>~112 BPM</td><td>A / D</td><td>Unclear; A/D like Najjači / New song #3 but faster</td></tr>
-<tr><td><button class="seek" data-a="r1" data-t="880">▶ 14:40–16:40</button></td><td>~76 BPM</td><td>A / D + Bb, G#</td><td>Mi smo najjači or New song #3</td></tr>
-<tr><td><button class="seek" data-a="r1" data-t="1480">▶ 24:40–26:00</button></td><td>3+3+2 cycle ≈ 0.92 s</td><td>D / G</td><td>Sedam osmina</td></tr>
-<tr><td><button class="seek" data-a="r1" data-t="1650">▶ 27:30–32:20</button></td><td>~131 BPM</td><td>D / A / G</td><td><b>New?</b> D-centred, no match on our list</td></tr>
-<tr><td><button class="seek" data-a="r1" data-t="1970">▶ 32:50–44:40</button></td><td>~124 BPM</td><td>C / G / A / D</td><td><b>New?</b> 12-minute jam in C</td></tr>
+<tr><th>Jump to</th><th>Tempo</th><th>Probably</th></tr>
+<tr><td><button class="seek" data-a="r1" data-t="0">▶ 0:00–6:00</button></td><td>~92–96 BPM</td><td><b>New?</b> No tempo match on our list</td></tr>
+<tr><td><button class="seek" data-a="r1" data-t="520">▶ 8:40–9:40</button></td><td>unclear</td><td>Short try, possibly Mi smo najjači</td></tr>
+<tr><td><button class="seek" data-a="r1" data-t="610">▶ 10:10–13:30</button></td><td>~112 BPM</td><td>Unclear</td></tr>
+<tr><td><button class="seek" data-a="r1" data-t="880">▶ 14:40–16:40</button></td><td>~76 BPM</td><td>Mi smo najjači or New song #3</td></tr>
+<tr><td><button class="seek" data-a="r1" data-t="1480">▶ 24:40–26:00</button></td><td>3+3+2 cycle ≈ 0.92 s</td><td>Sedam osmina</td></tr>
+<tr><td><button class="seek" data-a="r1" data-t="1650">▶ 27:30–32:20</button></td><td>~131 BPM</td><td><b>New?</b> No match on our list</td></tr>
+<tr><td><button class="seek" data-a="r1" data-t="1970">▶ 32:50–44:40</button></td><td>~124 BPM</td><td><b>New?</b> 12-minute jam</td></tr>
 </table></div>
 <h3>Proba 2 (19 min)</h3>
 <p class="sub">Mostly known songs.</p>
 <div class="vid"><audio id="r2" controls preload="metadata" src="videos/r9nov-2-proba-2.m4a"></audio><small><a href="videos/r9nov-2-proba-2.m4a">open file</a></small></div>
 <div class="tablewrap"><table class="over">
-<tr><th>Jump to</th><th>Tempo</th><th>Key / notes</th><th>Probably</th></tr>
-<tr><td><button class="seek" data-a="r2" data-t="0">▶ 0:00–7:00</button></td><td>~74 BPM, swung</td><td>D / A, some C</td><td>Paranoja (matches tempo and swing exactly)</td></tr>
-<tr><td><button class="seek" data-a="r2" data-t="600">▶ 10:00–10:40</button></td><td>cycle ≈ 0.96 s</td><td>C / D / G</td><td>Short Sedam osmina try</td></tr>
-<tr><td><button class="seek" data-a="r2" data-t="920">▶ 15:20–16:30</button></td><td>~138 BPM</td><td>A + G#, Bb</td><td>New song (A Phrygian), a bit faster than before (133)</td></tr>
-<tr><td><button class="seek" data-a="r2" data-t="1010">▶ 16:50–17:40</button></td><td>3+3+2 cycle ≈ 0.93 s</td><td>G# / D / A / G</td><td>Sedam osmina</td></tr>
-<tr><td><button class="seek" data-a="r2" data-t="1110">▶ 18:30–19:20</button></td><td>~116 BPM</td><td>A + B</td><td>Unclear; maybe Mala je luda slower than its 123</td></tr>
+<tr><th>Jump to</th><th>Tempo</th><th>Probably</th></tr>
+<tr><td><button class="seek" data-a="r2" data-t="0">▶ 0:00–7:00</button></td><td>~74 BPM, swung</td><td>Paranoja (matches tempo and swing exactly)</td></tr>
+<tr><td><button class="seek" data-a="r2" data-t="600">▶ 10:00–10:40</button></td><td>cycle ≈ 0.96 s</td><td>Short Sedam osmina try</td></tr>
+<tr><td><button class="seek" data-a="r2" data-t="920">▶ 15:20–16:30</button></td><td>~138 BPM</td><td>New song, a bit faster than before (133)</td></tr>
+<tr><td><button class="seek" data-a="r2" data-t="1010">▶ 16:50–17:40</button></td><td>3+3+2 cycle ≈ 0.93 s</td><td>Sedam osmina</td></tr>
+<tr><td><button class="seek" data-a="r2" data-t="1110">▶ 18:30–19:20</button></td><td>~116 BPM</td><td>Unclear; maybe Mala je luda slower than its 123</td></tr>
 </table></div>
 <h3>Psihodelija (34 min)</h3>
 <p class="sub">One long psychedelic jam that moves through several parts.</p>
 <div class="vid"><audio id="r3" controls preload="metadata" src="videos/r9nov-3-psihodelija.m4a"></audio><small><a href="videos/r9nov-3-psihodelija.m4a">open file</a></small></div>
 <div class="tablewrap"><table class="over">
-<tr><th>Jump to</th><th>Tempo</th><th>Key / notes</th><th>Probably</th></tr>
-<tr><td><button class="seek" data-a="r3" data-t="10">▶ 0:10–6:00</button></td><td>~128 BPM</td><td>B / E + Bb</td><td>Part 1</td></tr>
-<tr><td><button class="seek" data-a="r3" data-t="360">▶ 6:00–12:20</button></td><td>~97 BPM</td><td>A with Bb / B (chromatic)</td><td>Part 2: dark, half-step drone</td></tr>
-<tr><td><button class="seek" data-a="r3" data-t="760">▶ 12:40–18:00</button></td><td>~104 BPM</td><td>C / G / A</td><td>Part 3: brighter, major</td></tr>
-<tr><td><button class="seek" data-a="r3" data-t="1080">▶ 18:00–24:00</button></td><td>~76 BPM (or 152)</td><td>E / B</td><td>Part 4</td></tr>
-<tr><td><button class="seek" data-a="r3" data-t="1460">▶ 24:20–28:30</button></td><td>~132 BPM</td><td>A / D</td><td>Part 5</td></tr>
-<tr><td><button class="seek" data-a="r3" data-t="1740">▶ 29:00–33:10</button></td><td>~132 BPM</td><td>C with Bb / B / C# (chromatic)</td><td>Part 6: chromatic finale</td></tr>
+<tr><th>Jump to</th><th>Tempo</th><th>Probably</th></tr>
+<tr><td><button class="seek" data-a="r3" data-t="10">▶ 0:10–6:00</button></td><td>~128 BPM</td><td>Part 1</td></tr>
+<tr><td><button class="seek" data-a="r3" data-t="360">▶ 6:00–12:20</button></td><td>~97 BPM</td><td>Part 2: dark, half-step drone</td></tr>
+<tr><td><button class="seek" data-a="r3" data-t="760">▶ 12:40–18:00</button></td><td>~104 BPM</td><td>Part 3</td></tr>
+<tr><td><button class="seek" data-a="r3" data-t="1080">▶ 18:00–24:00</button></td><td>~76 BPM (or 152)</td><td>Part 4</td></tr>
+<tr><td><button class="seek" data-a="r3" data-t="1460">▶ 24:20–28:30</button></td><td>~132 BPM</td><td>Part 5</td></tr>
+<tr><td><button class="seek" data-a="r3" data-t="1740">▶ 29:00–33:10</button></td><td>~132 BPM</td><td>Part 6: finale</td></tr>
 </table></div>
 <h3>Video clip (42 s)</h3>
 <p class="sub">Drums and guitar, filmed on a phone. Rotation fixed.</p>
@@ -291,7 +337,7 @@ footer{color:var(--muted);font-size:.85rem;margin-top:30px}
 <div class="facts">
 <span class="chip">Tempo <b>~101 BPM</b></span>
 <span class="chip">Bar <b>≈ 2.36 s</b></span>
-<span class="chip">Notes <b>A / D / E</b> (A minor area)</span>
+
 </div>
 <p>No clear match with the songs below, so this could be another new idea. Tell us which song it is.</p>
 <h3>Video clip 2 (23 s)</h3>
@@ -299,10 +345,9 @@ footer{color:var(--muted);font-size:.85rem;margin-top:30px}
 <div class="vid"><video controls preload="metadata" playsinline src="videos/r9nov-5-clip.mp4"></video><small><a href="videos/r9nov-5-clip.mp4">open file</a></small></div>
 <div class="facts">
 <span class="chip">Tempo <b>~128 BPM</b></span>
-<span class="chip">Notes <b>A / D + G#</b></span>
+
 </div>
-<p>Closest match: Psihodelija part 5 (24:20, ~132 BPM, A/D). Tell us if it's something else.</p>
-<div class="note">Tuning was fine in all five (within ~15 cents), so the keyboard is no longer sitting a third of a semitone flat.</div>
+<p>Closest tempo match: Psihodelija part 5 (24:20, ~132 BPM). Tell us if it's something else.</p>
 </section>
 
 <!-- REHEARSAL 31 OCT -->
@@ -311,53 +356,44 @@ footer{color:var(--muted);font-size:.85rem;margin-top:30px}
 <h3>Video clip (28 s)</h3>
 <p class="sub">Drums, guitar and vocals.</p>
 <div class="vid"><video controls preload="metadata" playsinline src="videos/r31oct-clip.mp4"></video><small><a href="videos/r31oct-clip.mp4">open file</a></small></div>
-<div class="facts"><span class="chip">Tempo <b>~128 BPM</b></span><span class="chip">Notes <b>E / G# / C# (E major area)</b></span></div>
+<div class="facts"><span class="chip">Tempo <b>~128 BPM</b></span></div>
 </section>
 
 <!-- SONG 1 -->
 <section class="song" id="funky">
 <h2>1. Funky (title TBC)</h2>
-<p class="sub">Funk · clean guitar · recorded 2 Nov (excerpt 1:00–2:00)</p>
+<p class="sub">Funk · recorded 2 Nov (excerpt 1:00–2:00)</p>
 <div class="facts">
 <span class="chip">Tempo <b>123 BPM</b></span>
 <span class="chip">Feel <b>straight 16ths</b></span>
-<span class="chip">Key <b>E (major / blues)</b></span>
 <span class="chip">Bar <b>≈ 1.95 s</b></span>
 </div>
 <div class="metro" data-bpm="123"></div>
 <div class="vid"><audio controls preload="metadata" src="videos/0a-funky.m4a"></audio><small>Rehearsal recording, 2 Nov, cut from 1:00 to 2:00 (audio only) · <a href="videos/0a-funky.m4a">open file</a></small></div>
-
-<h3>What we play</h3>
+<h3>Rhythm</h3>
 <ul>
-<li>First half (0:00–0:30 of the excerpt): a vamp sitting on <b>B</b>, with chromatic neighbour notes (C, A#) around it.</li>
-<li>Second half (from ~0:31): moves to <b>E</b>, with a bluesy <b>G</b> (the b3) around 0:36–0:38, then A, D and C#/F# towards the end.</li>
-<li>Tempo is rock-steady at 123 the whole minute. Tuning is spot on.</li>
+<li>Rock-steady at 123 for the whole minute.</li>
+<li>Count <b>1 e & a 2 e & a</b>: keep the 16ths even and let the kick and guitar accents line up.</li>
 </ul>
-
 </section>
 
 <!-- SONG 2 -->
 <section class="song" id="sedam">
 <h2>2. Sedam osmina</h2>
-<p class="sub">4/4 (the name is just a name) · syncopated groove · recorded 2 Nov (audio only)</p>
+<p class="sub">Syncopated groove · recorded 2 Nov (audio only)</p>
 <div class="facts">
 <span class="chip">Tempo <b>128 BPM</b></span>
-<span class="chip">Time <b>4/4</b></span>
+<span class="chip">Time <b>4/4, or 3+3+2 in 8</b></span>
 <span class="chip">Bar <b>≈ 1.9 s</b></span>
-<span class="chip">Centre <b>G / D</b></span>
 </div>
 <div class="metro" data-bpm="128"></div>
 <div class="vid"><audio controls preload="metadata" src="videos/0b-sedam-osmina.mp4"></audio><small>Rehearsal recording, 2 Nov · <a href="videos/0b-sedam-osmina.mp4">open file</a></small></div>
-
-<div class="note"><b>Time signature:</b> 4/4, despite the name. Count <b>1 & 2 & 3 & 4 &</b> with the metronome at 128.</div>
-
-<h3>What we play</h3>
+<div class="note"><b>Count:</b> the accents group as <b>1-2-3 1-2-3 1-2</b> (3+3+2 eighths) over a 4/4 bar. Count <b>1 & 2 & 3 & 4 &</b> with the metronome at 128 and hit the accents on <b>1</b>, the <b>& of 2</b> and <b>4</b>.</div>
+<h3>Rhythm</h3>
 <ul>
-<li>Harmony sits on <b>G and D</b>, with lots of half-step neighbours (<b>G#, D#</b>) that give it a tense, Balkan colour.</li>
-<li>Around 1:14–1:22 it settles clearly on G, then D; around 1:26–1:31 it hovers on G/G#.</li>
-<li>Tuning is fine.</li>
+<li>Lock the accents with the kick; everyone hits the 3+3+2 together.</li>
+<li>In the 9 Nov rehearsal the cycle measured ≈ 0.92–0.93 s, close to this.</li>
 </ul>
-
 </section>
 
 <!-- SONG 3 -->
@@ -368,61 +404,35 @@ footer{color:var(--muted);font-size:.85rem;margin-top:30px}
 <span class="chip">Tempo <b>76 BPM</b></span>
 <span class="chip">Feel <b>straight 8ths</b></span>
 <span class="chip">Loop <b>4 bars ≈ 6.4 s</b></span>
-<span class="chip">Tone <b>distortion</b></span>
 </div>
 <div class="metro" data-bpm="76"></div>
 <div class="vid"><video controls preload="metadata" playsinline src="videos/4-najjaci.mp4"></video><small>Rehearsal recording · <a href="videos/4-najjaci.mp4">open file</a></small></div>
-
-
-<h3>Structure</h3>
-<div class="form">
-<span>Bars 1–2</span><span>D5 (A string, 5th fret)</span>
-<span>Bars 3–4</span><span>A5 (low E string, 5th fret)</span>
-<span>Repeat</span><span>Same loop as Paranoja, but straight and heavy</span>
-</div>
-
-<h3>Notes from rehearsal</h3>
+<h3>Rhythm</h3>
 <ul>
 <li>Tempo steady at 76. Good.</li>
-<li>A D#/Eb shows up in the A5 sections (around 0:13 and 0:26). If it's deliberate, keep it (b5, sounds heavy). If not, check for a slide or a ringing string.</li>
+<li>Straight, hard 8ths. This is what separates it from Paranoja (swung).</li>
 </ul>
-
 </section>
+
 <!-- SONG 4 -->
 <section class="song" id="paranoja">
 <h2>4. Paranoja</h2>
-<p class="sub">Prti Bee Gee cover · clean guitar · hip-hop</p>
+<p class="sub">Prti Bee Gee cover · hip-hop</p>
 <div class="facts">
 <span class="chip">Tempo <b>74 BPM</b></span>
 <span class="chip">Feel <b>swung 16ths</b></span>
 <span class="chip">Loop <b>4 bars ≈ 13 s</b></span>
-<span class="chip">Tone <b>clean</b></span>
 </div>
 <div class="metro" data-bpm="74" data-swing="1"></div>
 <div class="vid"><video controls preload="metadata" playsinline src="videos/1-paranoja.mp4"></video><small>Rehearsal recording (audio only, the picture is black) · <a href="videos/1-paranoja.mp4">open file</a></small></div>
-
-
-<h3>Structure</h3>
-<div class="form">
-<span>Bars 1–2</span><span>A string: D5 (5th fret), short hits on C5 (3rd fret)</span>
-<span>Bars 3–4</span><span>Low E string: A5 (5th fret), short hits on G5 (3rd fret)</span>
-<span>Repeat</span><span>Whole song is this loop</span>
-</div>
-<pre>
-D5 / C5 (A string)       A5 / G5 (low E string)
-D|-7---5---|            A|-7---5---|
-A|-5---3---|            E|-5---3---|
-</pre>
-
-<h3>Notes from rehearsal</h3>
+<h3>Rhythm</h3>
 <ul>
-<li>Chord changes land on time.</li>
+<li>Changes land on time.</li>
 <li>Tempo starts around 77, sinks to about 70 in the middle and recovers to 74. <b>Hold 74 the whole way.</b></li>
-<li>G5 barely comes through. Make the G5 hit clearly heard.</li>
-<li>The C5→D5 move sounds slurred through C#. Slide on purpose or jump cleanly.</li>
+<li>Swung: the "&" comes late. Turn on "swing 8ths" in the metronome.</li>
 </ul>
-
 </section>
+
 <!-- SONG 5 -->
 <section class="song" id="mala">
 <h2>5. Mala je luda</h2>
@@ -430,140 +440,88 @@ A|-5---3---|            E|-5---3---|
 <div class="facts">
 <span class="chip">Tempo <b>123 BPM</b></span>
 <span class="chip">Feel <b>straight 8ths</b></span>
-<span class="chip">Key <b>A minor / harmonic minor</b></span>
 <span class="chip">Bar <b>≈ 1.95 s</b></span>
 </div>
 <div class="metro" data-bpm="123"></div>
 <div class="vid"><video controls preload="metadata" playsinline src="videos/2-mala-je-luda.mp4"></video><small>Rehearsal recording (drums + keys, no guitar yet) · <a href="videos/2-mala-je-luda.mp4">open file</a></small></div>
-
-
-<div class="note"><b>Tune first.</b> The keyboard is about 30 cents (a third of a semitone) flat. Either the keys player sets master tune to A440 (best), or the guitar tunes to the keyboard's A.</div>
-
-<h3>What the band plays</h3>
+<h3>Rhythm</h3>
 <ul>
-<li>Keys hold an A drone almost the whole time.</li>
-<li>A chromatic line moves above it around E–F–F#–G, with G# showing up a lot.</li>
 <li>Drums are steady; the tempo doesn't drift.</li>
+<li>Guitar: lock straight 8ths with the hi-hat.</li>
 </ul>
-
 </section>
+
 <!-- SONG 6 -->
 <section class="song" id="letnji">
 <h2>6. Letnji je dan, a ja sam sam, nagudran</h2>
-<p class="sub">Punk rock · power chords</p>
+<p class="sub">Punk rock</p>
 <div class="facts">
 <span class="chip">Tempo <b>160 BPM</b></span>
 <span class="chip">Feel <b>straight, downstrokes</b></span>
-<span class="chip">Chords <b>C5 G5 A5 F5</b></span>
 <span class="chip">Loop <b>4 bars ≈ 6 s</b></span>
 </div>
 <div class="metro" data-bpm="160"></div>
 <div class="vid"><video controls preload="metadata" playsinline src="videos/3-letnji-je-dan.mp4"></video><small>Rehearsal recording · <a href="videos/3-letnji-je-dan.mp4">open file</a></small></div>
-
-
-<h3>Structure</h3>
-<div class="form">
-<span>Loop</span><span>C5 → G5 → A5 → F5, one bar each</span>
-<span>Watch</span><span>We speed up to about 170 in the second half. Stay at 160.</span>
-</div>
-
-<h3>Two positions: verse low, chorus high</h3>
-<pre>
-VERSE  (low E string)      CHORUS (A string)
-C5 = 8th fret              C5 = 3rd fret
-G5 = 3rd fret              G5 = 10th fret
-A5 = 5th fret              A5 = 12th fret
-F5 = 1st fret              F5 = 8th fret
-</pre>
+<h3>Rhythm</h3>
 <ul>
-<li>Verse: palm-muted 8ths, all downstrokes.</li>
-<li>Chorus: open, ringing chords. This contrast is the song.</li>
+<li>We speed up to about 170 in the second half. <b>Stay at 160.</b></li>
+<li>Verse: palm-muted 8ths, all downstrokes. Chorus: open and ringing. That contrast is the song.</li>
+<li>Filip's drum take on 21 Nov held 161 with no drift, so the rush comes from the band pushing, not the drums.</li>
 </ul>
-
 </section>
+
 <!-- SONG 7 -->
 <section class="song" id="novi">
 <h2>7. New song (title TBC)</h2>
-<p class="sub">Keys + drums + guitar · recorded 28 Oct · dark, Spanish/Balkan flavour</p>
+<p class="sub">Keys + drums + guitar · recorded 28 Oct</p>
 <div class="facts">
 <span class="chip">Tempo <b>133 BPM</b></span>
 <span class="chip">Feel <b>straight 8ths</b></span>
-<span class="chip">Key <b>A Phrygian</b> (A Bb C D E F G)</span>
 <span class="chip">Bar <b>≈ 1.8 s</b></span>
 </div>
 <div class="metro" data-bpm="133"></div>
 <div class="vid"><video controls preload="metadata" playsinline src="videos/5-new-song.mp4"></video><small>Rehearsal recording, 28 Oct · <a href="videos/5-new-song.mp4">open file</a></small></div>
-
-<div class="note"><b>Tuning again:</b> this recording is ~30 cents flat, same as Mala je luda. It's the keyboard: set master tune to A440 and tune the guitar to 440 too.</div>
-
-<h3>What we play</h3>
+<h3>Rhythm</h3>
 <ul>
-<li>Everything sits on <b>A</b>, with a lot of <b>Bb</b> (the half-step above A). That's the Phrygian sound: dark, Spanish/oriental.</li>
-<li>The bass moves down <b>A → G → F → E</b> (the "Andalusian" descent), and the song lands on E before returning to A (around 0:33–0:41).</li>
 <li>Tempo starts ~131 and creeps up to ~136 by the end. Small rush; keep it at 133.</li>
+<li>On 9 Nov it measured ~138, so it is drifting faster between rehearsals too.</li>
 </ul>
-
 </section>
 
 <!-- SONG 8 -->
 <section class="song" id="novi2">
 <h2>8. New song #2 (title TBC)</h2>
-<p class="sub">Keys + drums + guitar · recorded 25 Oct · same guitar part as Mala je luda, new lyrics</p>
+<p class="sub">Keys + drums + guitar · recorded 25 Oct</p>
 <div class="facts">
 <span class="chip">Tempo <b>77 BPM</b> (hats at 154)</span>
 <span class="chip">Feel <b>half-time, heavy</b></span>
-<span class="chip">Key <b>A, chromatic</b> (G# and Bb around A)</span>
 <span class="chip">Bar <b>≈ 3.1 s</b></span>
 </div>
 <div class="metro" data-bpm="77"></div>
-<div class="vid"><video controls preload="metadata" playsinline src="videos/6-new-song-2.mp4#t=22"></video><small>Rehearsal recording, 25 Oct. Starts at 0:22, the part where synth and guitar lock together · <a href="videos/6-new-song-2.mp4">open file</a></small></div>
-
-<div class="note"><b>Tuning:</b> ~18 cents flat. Same keyboard issue as Mala je luda and New song: master tune to A440.</div>
-
-<h3>Structure (from 0:22, the good part)</h3>
-<div class="form">
-<span>0:22–0:44</span><span>A drone. The line circles A with its half-step neighbours: <b>A–Bb–A–G#</b>, dipping to G and F# every couple of bars</span>
-<span>0:45–end</span><span>Moves to <b>E</b> with the same trick: <b>E–F–E–D#</b>. That's the V chord, it pulls back to A</span>
-<span>Tempo</span><span>Steady at 77 from 0:22 on. The first half wobbles (103–110 readings), the second half is locked</span>
-</div>
-
-<h3>Why the second half works</h3>
+<div class="vid"><video controls preload="metadata" playsinline src="videos/6-new-song-2.mp4#t=22"></video><small>Rehearsal recording, 25 Oct. Starts at 0:22, where the band locks together · <a href="videos/6-new-song-2.mp4">open file</a></small></div>
+<h3>Rhythm</h3>
 <ul>
-<li>Keys and guitar sit on the <b>same A</b> and move by half-steps together instead of fighting in the same register.</li>
-<li>The low A2 under the A3–Bb3–G#3 cluster gives the weight; nobody is strumming full chords on top.</li>
-<li>Keep that arrangement for the whole song, from bar 1.</li>
+<li>The first half wobbles (readings jump around 103–110); from 0:22 it locks at 77.</li>
+<li>Half-time feel: snare on 3, hats in 8ths at 154. Play the whole song like the second half, from bar 1.</li>
 </ul>
-
 </section>
 
 <!-- SONG 9 -->
 <section class="song" id="novi3">
 <h2>9. New song #3 (title TBC)</h2>
-<p class="sub">Full band · recorded 25 Oct · rap-rock, close cousin of Mi smo najjači</p>
+<p class="sub">Full band · recorded 25 Oct · rap-rock</p>
 <div class="facts">
 <span class="chip">Tempo <b>72 BPM</b> (hats at 144)</span>
 <span class="chip">Feel <b>straight, hip-hop</b></span>
-<span class="chip">Chords <b>D5 / A5</b> + Bb, Eb</span>
 <span class="chip">Bar <b>≈ 3.3 s</b></span>
 </div>
 <div class="metro" data-bpm="72"></div>
 <div class="vid"><video controls preload="metadata" playsinline src="videos/7-new-song-3.mp4"></video><small>Rehearsal recording, 25 Oct · <a href="videos/7-new-song-3.mp4">open file</a></small></div>
-
-<div class="note"><b>Tuning:</b> ~23 cents flat (keyboard again). Set master tune to A440 before playing.</div>
-
-<h3>What we play</h3>
+<h3>Rhythm</h3>
 <ul>
-<li>Moves between <b>D</b> and <b>A</b>, like Najjači, but with the half-step above each one: <b>Eb</b> over D, <b>Bb</b> over A. That's the dark, tense sound.</li>
-<li>C# shows up a lot too (leading note back to D).</li>
 <li>Tempo locked at 72 until the last few seconds, where it creeps up. Hold 72.</li>
+<li>Najjači is 76 and this is 72: slower and heavier. Don't let one turn into the other.</li>
 </ul>
-
-<h3>Telling it apart from Najjači</h3>
-<div class="form">
-<span>Najjači</span><span>76 BPM, D5/A5, Eb only as a stray note</span>
-<span>This one</span><span>72 BPM, slower and heavier, Bb and Eb are the hook</span>
-</div>
-
 </section>
 
 <!-- REGGAE -->
@@ -649,13 +607,12 @@ strum:  .  X  .  X  .  X  .  X     X = short downstroke, choke right after
 <li><label><input type="checkbox" data-k="p3"> Count out loud "1 & 2 & 3 & 4 &" (Paranoja: the "&" is late, swung)</label></li>
 <li><label><input type="checkbox" data-k="p4"> Drift test: 8 bars with click, 8 bars without, check you're still with it</label></li>
 <li><label><input type="checkbox" data-k="p5"> Band: drums + guitar only first, zero drift, then add keys and vocals</label></li>
-<li><label><input type="checkbox" data-k="p6"> Mala je luda + new songs: keys set to A440, everyone tuned before playing</label></li>
 <li><label><input type="checkbox" data-k="p7"> Letnji je dan: full run with click at 160, no rushing in the second half</label></li>
 <li><label><input type="checkbox" data-k="p8"> Record each rehearsal and compare</label></li>
 </ul>
 </section>
 
-<footer>Tempos and chords were measured from phone recordings of the full band, so treat them as close estimates, not exact transcriptions.</footer>
+<footer>Tempos and timing were measured from phone recordings of the full band, so treat them as close estimates, not exact transcriptions.</footer>
 </div>
 
 <script>
@@ -691,12 +648,12 @@ strum:  .  X  .  X  .  X  .  X     X = short downstroke, choke right after
     o.connect(g); g.connect(ctx.destination); o.start(time); o.stop(time+0.06);
   }
   function stop(m){
-    if(!m) return; clearInterval(m.timer); m.btn.textContent='▶ Play';
+    if(!m) return; clearInterval(m.timer); m.btn.textContent='♩ Click';
     m.dots.forEach(function(d){d.classList.remove('on');}); if(active===m) active=null;
   }
   document.querySelectorAll('.metro').forEach(function(el){
     var swing=el.dataset.swing==='1';
-    el.innerHTML='<button>▶ Play</button><label>BPM <input type="number" min="40" max="240" value="'+el.dataset.bpm+'"></label>'+
+    el.innerHTML='<span class="mlabel">Metronome</span><button>♩ Click</button><label>BPM <input type="number" min="40" max="240" value="'+el.dataset.bpm+'"></label>'+
       '<label><input type="checkbox" class="sw"'+(swing?' checked':'')+'> swing 8ths</label><div class="dots"><i></i><i></i><i></i><i></i></div>';
     var m={btn:el.querySelector('button'),bpm:el.querySelector('input[type=number]'),sw:el.querySelector('.sw'),dots:[].slice.call(el.querySelectorAll('.dots i')),timer:null};
     m.btn.onclick=function(){
