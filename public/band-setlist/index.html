@@ -111,6 +111,15 @@ section.song.highlight{border:2px solid var(--accent);box-shadow:0 0 0 4px var(-
 <section class="song" id="r29nov">
 <h2>Rehearsal</h2>
 <p class="sub">29 Nov 2026</p>
+<h3>Auu kidanje (9 min)</h3>
+<div class="vid"><audio id="h3" controls preload="metadata" src="videos/r29nov-auu-kidanje.m4a"></audio><small><a href="videos/r29nov-auu-kidanje.m4a">open file</a></small></div>
+<div class="stamps"><button class="seek" data-a="h3" data-t="0">▶ 0:00–2:30</button><button class="seek" data-a="h3" data-t="165">▶ 2:45–3:10</button><button class="seek" data-a="h3" data-t="210">▶ 3:30–8:55</button></div>
+<h3>Dio – Holy Diver (16 min)</h3>
+<div class="vid"><audio id="h4" controls preload="metadata" src="videos/r29nov-holy-diver.m4a"></audio><small><a href="videos/r29nov-holy-diver.m4a">open file</a></small></div>
+<div class="stamps"><button class="seek" data-a="h4" data-t="25">▶ 0:25–2:15</button><button class="seek" data-a="h4" data-t="160">▶ 2:40–3:20</button><button class="seek" data-a="h4" data-t="215">▶ 3:35–4:40</button><button class="seek" data-a="h4" data-t="370">▶ 6:10–8:10</button><button class="seek" data-a="h4" data-t="505">▶ 8:25–15:40</button></div>
+<h3>Kidanje bass (19 min)</h3>
+<div class="vid"><audio id="h2" controls preload="metadata" src="videos/r29nov-kidanje-bass.m4a"></audio><small><a href="videos/r29nov-kidanje-bass.m4a">open file</a></small></div>
+<div class="stamps"><button class="seek" data-a="h2" data-t="20">▶ 0:20–1:40</button><button class="seek" data-a="h2" data-t="125">▶ 2:05–2:50</button><button class="seek" data-a="h2" data-t="190">▶ 3:10–4:35</button><button class="seek" data-a="h2" data-t="325">▶ 5:25–7:30</button><button class="seek" data-a="h2" data-t="490">▶ 8:10–10:15</button><button class="seek" data-a="h2" data-t="635">▶ 10:35–11:05</button><button class="seek" data-a="h2" data-t="685">▶ 11:25–18:50</button></div>
 <h3>Proba (23 min, starts at 9:10 of the original)</h3>
 <div class="vid"><audio id="h1" controls preload="metadata" src="videos/r29nov-proba.m4a"></audio><small><a href="videos/r29nov-proba.m4a">open file</a></small></div>
 <div class="stamps"><button class="seek" data-a="h1" data-t="5">▶ 0:05–2:32</button><button class="seek" data-a="h1" data-t="200">▶ 3:20–5:00</button><button class="seek" data-a="h1" data-t="304">▶ 5:04–9:28</button><button class="seek" data-a="h1" data-t="568">▶ 9:28–10:20</button><button class="seek" data-a="h1" data-t="624">▶ 10:24–14:30</button><button class="seek" data-a="h1" data-t="880">▶ 14:40–15:55</button><button class="seek" data-a="h1" data-t="980">▶ 16:20–21:15</button><button class="seek" data-a="h1" data-t="1340">▶ 22:20–end</button></div>
@@ -266,6 +275,10 @@ section.song.highlight{border:2px solid var(--accent);box-shadow:0 0 0 4px var(-
     var next=cur==='dark'?'light':'dark'; root.setAttribute('data-theme',next);
     try{localStorage.setItem('theme',next);}catch(e){}
   };
+  // only one player at a time: starting one pauses all others
+  document.addEventListener('play',function(e){
+    document.querySelectorAll('audio,video').forEach(function(m){ if(m!==e.target) m.pause(); });
+  },true);
   document.querySelectorAll('.seek').forEach(function(b){
     b.onclick=function(){var a=document.getElementById(b.dataset.a); if(!a) return;
       var go=function(){a.currentTime=+b.dataset.t; a.play();};
