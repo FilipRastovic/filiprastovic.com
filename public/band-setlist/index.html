@@ -2,6 +2,7 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
+<meta name="color-scheme" content="light">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="robots" content="noindex, nofollow, noarchive">
 <meta name="googlebot" content="noindex, nofollow">
@@ -10,16 +11,6 @@
 :root{
   --bg:#f6f4ef; --card:#ffffff; --ink:#1d1b18; --muted:#6b665c; --line:#e3ded3;
   --accent:#c2410c; --accent-soft:#fde7d9; --code:#f1ede4; --ok:#15803d; --warn:#b45309;
-}
-@media (prefers-color-scheme: dark){
-  :root:not([data-theme="light"]){
-    --bg:#141311; --card:#1d1b18; --ink:#eeeae2; --muted:#a39d91; --line:#2f2c27;
-    --accent:#fb923c; --accent-soft:#3a2416; --code:#25221e; --ok:#4ade80; --warn:#fbbf24;
-  }
-}
-:root[data-theme="dark"]{
-  --bg:#141311; --card:#1d1b18; --ink:#eeeae2; --muted:#a39d91; --line:#2f2c27;
-  --accent:#fb923c; --accent-soft:#3a2416; --code:#25221e; --ok:#4ade80; --warn:#fbbf24;
 }
 *{box-sizing:border-box}
 body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 system-ui,-apple-system,"Segoe UI",sans-serif}
@@ -63,12 +54,11 @@ li{margin:3px 0}
 .check label{display:flex;gap:8px;align-items:flex-start;cursor:pointer}
 .check input{margin-top:5px;accent-color:var(--accent)}
 footer{color:var(--muted);font-size:.85rem;margin-top:30px}
-.themebtn{float:right;font:inherit;font-size:.85rem;background:var(--card);color:var(--ink);border:1px solid var(--line);border-radius:8px;padding:4px 10px;cursor:pointer}
 section.song.highlight{border:2px solid var(--accent);box-shadow:0 0 0 4px var(--accent-soft)}
 .badge{display:inline-block;background:var(--accent);color:#fff;font-size:.75rem;font-weight:700;text-transform:uppercase;letter-spacing:.06em;border-radius:6px;padding:2px 8px;margin-bottom:6px}
 .seek{margin:2px 4px 2px 0}
 .vid{margin:4px 0 12px}.vid audio{width:100%;display:block}.vid video{width:100%;max-height:420px;background:#000;border-radius:10px;display:block}.vid small{color:var(--muted)}
-@media print{nav,.metro,.themebtn{display:none}section.song{break-inside:avoid-page;border:0}body{background:#fff}}
+@media print{nav,.metro,section.song{break-inside:avoid-page;border:0}body{background:#fff}}
 
 .stamps{display:flex;flex-wrap:wrap;gap:6px;margin:0 0 14px}
 </style>
@@ -76,12 +66,11 @@ section.song.highlight{border:2px solid var(--accent);box-shadow:0 0 0 4px var(-
 <body>
 <div class="wrap">
 <header>
-<button class="themebtn" id="themebtn">Theme</button>
 <h1>Band Recordings</h1>
 <p>All rehearsal recordings, newest first. Tap a time to jump there.</p>
 </header>
 <nav>
-<a href="#rege29">Reggae skank · 29 Nov</a>
+<a href="#rege29">Reggae, ska &amp; funk · 29 Nov</a>
 <a href="#r29nov">Rehearsal · 29 Nov</a>
 <a href="#r21nov">Rehearsal · 21–22 Nov</a>
 <a href="#r14nov">Rehearsal · 14 Nov</a>
@@ -99,12 +88,12 @@ section.song.highlight{border:2px solid var(--accent);box-shadow:0 0 0 4px var(-
 </nav>
 
 <section class="song" id="rege29">
-<h2>Reggae skank</h2>
+<h2>Reggae, ska &amp; funk</h2>
 <p class="sub">29 Nov 2026</p>
 <h3>Full recording (36 min)</h3>
 <div class="vid"><audio id="g1" controls preload="metadata" src="videos/rege-skank.m4a"></audio><small><a href="videos/rege-skank.m4a">open file</a></small></div>
 <div class="stamps"><button class="seek" data-a="g1" data-t="980">▶ 16:20</button><button class="seek" data-a="g1" data-t="1020">▶ 17:00</button><button class="seek" data-a="g1" data-t="1060">▶ 17:40</button><button class="seek" data-a="g1" data-t="1100">▶ 18:20</button></div>
-<h3>Best part: 17:35–18:25 (50 s)</h3>
+<h3>Best skank: 17:35–18:25 (50 s)</h3>
 <div class="vid"><audio id="g2" controls preload="metadata" src="videos/rege-skank-best.mp3"></audio><small><a href="videos/rege-skank-best.mp3">open file</a></small></div>
 </section>
 
@@ -268,13 +257,6 @@ section.song.highlight{border:2px solid var(--accent);box-shadow:0 0 0 4px var(-
 </div>
 <script>
 (function(){
-  var root=document.documentElement;
-  try{var t=localStorage.getItem('theme'); if(t) root.setAttribute('data-theme',t);}catch(e){}
-  document.getElementById('themebtn').onclick=function(){
-    var cur=root.getAttribute('data-theme')||(matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light');
-    var next=cur==='dark'?'light':'dark'; root.setAttribute('data-theme',next);
-    try{localStorage.setItem('theme',next);}catch(e){}
-  };
   // only one player at a time: starting one pauses all others
   document.addEventListener('play',function(e){
     document.querySelectorAll('audio,video').forEach(function(m){ if(m!==e.target) m.pause(); });
