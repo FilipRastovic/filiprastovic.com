@@ -6,6 +6,7 @@ import Home from './pages/Home.jsx'
 import Gallery from './pages/Gallery.jsx'
 import Testimonials from './pages/Testimonials.jsx'
 import Blog from './pages/Blog.jsx'
+import Bookshelf from './pages/Bookshelf.jsx'
 import DtcEcommerceCro from './pages/blog/DtcEcommerceCro.jsx'
 import Structure3dAbstract from './pages/blog/Structure3dAbstract.jsx'
 import ScifiPiEnclosure from './pages/blog/ScifiPiEnclosure.jsx'
@@ -32,6 +33,7 @@ export default function App() {
               <Route path="/gallery" element={<Gallery />} />
               <Route path="/testimonials" element={<Testimonials />} />
               <Route path="/blog" element={<Blog />} />
+              <Route path="/bookshelf" element={<Bookshelf />} />
               <Route path="/blog/dtc-ecommerce-cro" element={<DtcEcommerceCro />} />
               <Route path="/blog/structure-3d-abstract" element={<Structure3dAbstract />} />
               <Route path="/blog/scifi-pi-enclosure" element={<ScifiPiEnclosure />} />

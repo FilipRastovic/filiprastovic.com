@@ -13,6 +13,7 @@ const navLinks = [
   { to: '/gallery', label: 'Gallery' },
   { to: '/testimonials', label: 'Testimonials' },
   { to: '/blog', label: 'Blog' },
+  { to: '/bookshelf', label: 'Bookshelf' },
 ]
 
 const tickerItems = [
@@ -79,13 +80,13 @@ export default function Nav() {
         backdropFilter: 'blur(20px)',
         borderBottom: `1px solid ${colors.border}`,
         boxShadow: '0 1px 12px hsl(165 100% 50% / 12%)',
-        padding: '0 max(1.5rem, calc((100% - 740px)/2))',
+        padding: '0 max(1.5rem, calc((100% - 1000px)/2))',
         display: 'flex',
         alignItems: 'center',
         justifyContent: 'space-between',
         height: '52px',
       }}>
-        <div style={{ display: 'flex', alignItems: 'center', whiteSpace: 'nowrap', flexShrink: 0 }}>
+        <div style={{ display: 'flex', alignItems: 'center', whiteSpace: 'nowrap', flexShrink: 0, marginRight: '2rem' }}>
           <LogoMenu />
           <Link to="/" style={{ textDecoration: 'none', display: 'flex', alignItems: 'center' }}>
             <Animator root duration={{ enter: 0.6 }}>
@@ -147,7 +148,7 @@ export default function Nav() {
           background: 'rgba(2,12,12,0.97)',
           backdropFilter: 'blur(20px)',
           borderBottom: `1px solid ${colors.border}`,
-          padding: '0.5rem max(1.5rem, calc((100% - 740px)/2)) 1rem',
+          padding: '0.5rem max(1.5rem, calc((100% - 1000px)/2)) 1rem',
         }}>
           {navLinks.map(l => (
             <NavLink key={l.to} to={l.to} end style={({ isActive }) => ({
@@ -173,7 +174,7 @@ export default function Nav() {
 
       <style>{`
         @keyframes ticker { from { transform: translateX(0) } to { transform: translateX(-50%) } }
-        @media (max-width: 600px) {
+        @media (max-width: 860px) {
           .nav-desktop { display: none !important; }
           .nav-hamburger { display: flex !important; }
           .nav-mobile-controls { display: flex !important; }
