@@ -35,7 +35,9 @@ export default function Testimonials() {
         </Text>
       </Animator>
       <p style={{ fontSize: '14px', color: colors.textMuted, marginBottom: '2rem', fontFamily: "'Share Tech Mono', monospace" }}>
-        Screenshots of real reviews from my Upwork profile. Real clients, real projects.
+        Screenshots of real reviews from my{' '}
+        <a href="https://www.upwork.com/freelancers/~017e91531bd8f328c4" target="_blank" rel="noopener noreferrer" style={{ color: colors.primary }}>Upwork profile ↗</a>.
+        Real clients, real projects.
       </p>
 
       <HudFrame style={{ marginBottom: '2.5rem' }}>

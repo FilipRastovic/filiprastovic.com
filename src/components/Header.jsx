@@ -3,6 +3,8 @@ import { Link } from 'react-router-dom'
 import { colors, fonts } from '../theme.js'
 import HudButton from './hud/HudButton.jsx'
 
+const UPWORK_URL = 'https://www.upwork.com/freelancers/~017e91531bd8f328c4'
+
 const CONTACT_EMAIL = 'filiporastovic@gmail.com'
 
 const clientLogos = [
@@ -138,8 +140,8 @@ export default function Header() {
             <strong style={{ color: colors.primary }}>10+ years of professional web development experience</strong>.
             As a remote freelancer I have had the pleasure to collaborate with{' '}
             <strong style={{ color: colors.primary }}>over 100 clients</strong> from around the globe (see the{' '}
-            <Link to="/testimonials" style={{ color: colors.primary }}>testimonials page</Link> and my Upwork
-            profile). My biggest clients were <strong style={{ color: colors.primary }}>Google</strong> and{' '}
+            <Link to="/testimonials" style={{ color: colors.primary }}>testimonials page</Link> and my{' '}
+            <a href={UPWORK_URL} target="_blank" rel="noopener noreferrer" style={{ color: colors.primary }}>Upwork profile</a>). My biggest clients were <strong style={{ color: colors.primary }}>Google</strong> and{' '}
             <strong style={{ color: colors.primary }}>Johnson &amp; Johnson</strong>.
           </p>
         </Animated>
@@ -166,7 +168,7 @@ export default function Header() {
               color: colors.textMuted,
               marginBottom: '1rem',
             }}>
-              Trusted by teams at
+              Trusted by <span style={{ color: colors.primary }}>90+ companies</span> worldwide over the last 10 years
             </div>
             <div className="logo-marquee" style={{
               overflow: 'hidden',
@@ -186,7 +188,19 @@ export default function Header() {
                 ))}
               </div>
             </div>
+            <div className="proof-links">
+              <Link to="/testimonials" className="proof-link">Read client reviews <span aria-hidden="true">→</span></Link>
+              <a href={UPWORK_URL} target="_blank" rel="noopener noreferrer" className="proof-link">Upwork profile <span aria-hidden="true">↗</span></a>
+            </div>
             <style>{`
+              .proof-links { display: flex; flex-wrap: wrap; gap: 0.6rem 1.75rem; margin-top: 1.1rem; }
+              .proof-link {
+                font-family: ${fonts.mono}; font-size: 12px; letter-spacing: 0.12em; text-transform: uppercase;
+                color: ${colors.primaryDim}; text-decoration: none;
+                border-bottom: 1px solid hsl(165 80% 30% / 50%); padding-bottom: 2px;
+                transition: color 0.2s, border-color 0.2s;
+              }
+              .proof-link:hover { color: ${colors.primary}; border-color: ${colors.primary}; opacity: 1; }
               .logo-track { display: flex; align-items: center; gap: 3rem; width: max-content; padding-right: 3rem; animation: logo-scroll 60s linear infinite; }
               .logo-marquee:hover .logo-track { animation-play-state: paused; }
               .logo-track img { transition: opacity 0.2s; }
