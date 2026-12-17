@@ -1,0 +1,233 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="color-scheme" content="light">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow, noarchive">
+<meta name="googlebot" content="noindex, nofollow">
+<title>Prava: practice &amp; live plan</title>
+<style>
+:root{--bg:#f6f4ef;--card:#fff;--ink:#1d1b18;--muted:#6b665c;--line:#e3ded3;--accent:#c2410c;--soft:#fde7d9;--code:#f1ede4}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 system-ui,-apple-system,"Segoe UI",sans-serif}
+.wrap{max-width:860px;margin:0 auto;padding:20px 16px 80px}
+h1{margin:0 0 4px;font-size:1.7rem;letter-spacing:-.02em}
+header p{margin:0;color:var(--muted)}
+nav{position:sticky;top:0;z-index:5;background:var(--bg);display:flex;gap:8px;overflow-x:auto;padding:12px 0;margin:12px 0 8px;border-bottom:1px solid var(--line)}
+nav a{flex:none;text-decoration:none;color:var(--ink);background:var(--card);border:1px solid var(--line);padding:6px 12px;border-radius:999px;font-size:.9rem;white-space:nowrap}
+section{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:20px 18px;margin:22px 0;scroll-margin-top:64px}
+h2{margin:0 0 10px;font-size:1.3rem}
+h3{font-size:.95rem;margin:18px 0 6px;text-transform:uppercase;letter-spacing:.05em;color:var(--muted)}
+pre{background:var(--code);border:1px solid var(--line);border-radius:8px;padding:10px 12px;overflow-x:auto;font:14px/1.45 ui-monospace,SFMono-Regular,Menlo,monospace;margin:6px 0 10px}
+.note{border-left:3px solid var(--accent);background:var(--soft);padding:8px 12px;border-radius:0 8px 8px 0;margin:10px 0;font-size:.94rem}
+audio{width:100%;display:block;margin:6px 0}
+.seek{font:inherit;font-size:.88rem;background:var(--card);color:var(--accent);border:1px solid var(--line);border-radius:6px;padding:3px 8px;cursor:pointer;margin:2px 4px 2px 0}
+.map{display:flex;gap:4px;margin:10px 0;flex-wrap:wrap}
+.map div{flex:1 1 90px;border-radius:8px;padding:8px;font-size:.85rem;border:1px solid var(--line);background:var(--code)}
+.map div b{display:block;font-size:.9rem}
+.map .hot{background:var(--soft);border-color:var(--accent)}
+.role{display:grid;grid-template-columns:110px 1fr;gap:6px 12px;font-size:.95rem;margin:6px 0}
+.role span:nth-child(odd){font-weight:600}
+ul,ol{padding-left:20px;margin:6px 0}li{margin:4px 0}
+.check li{list-style:none;margin-left:-20px}
+.check label{display:flex;gap:8px;align-items:flex-start;cursor:pointer}
+.check input{margin-top:5px;accent-color:var(--accent)}
+small.m{color:var(--muted)}
+</style>
+</head>
+<body>
+<div class="wrap">
+<header>
+<p><a href="../" style="color:var(--accent);text-decoration:none">← Band Recordings</a></p>
+<h1>Prava</h1>
+<p>Practice &amp; live plan · 92 BPM · loop <b>Am | G</b> (one chord per bar) · from the 17 Dec "Proba efekti" rehearsal</p>
+</header>
+<nav>
+<a href="#track">Track</a><a href="#delay">Delay</a><a href="#live">Live plan</a><a href="#parts">Parts</a><a href="#tabs">Tabs</a><a href="#practice">Practice</a><a href="#rehearsals">Rehearsals</a><a href="#gear">Gear</a>
+</nav>
+
+<section id="track">
+<h2>Track &amp; song map</h2>
+<audio id="t" controls preload="metadata" src="prava.mp3"></audio>
+<div>
+<button class="seek" data-t="0">▶ 0:00 Intro</button><button class="seek" data-t="21">▶ 0:21 Part A</button><button class="seek" data-t="52">▶ 0:52 Part B</button><button class="seek" data-t="94">▶ 1:34 Breakdown</button><button class="seek" data-t="103">▶ 1:43 Last part</button><button class="seek" data-t="126">▶ 2:06 End</button>
+</div>
+<div class="map">
+<div><b>Intro</b>8 bars</div><div><b>Part A</b>12 bars</div><div><b>Part B</b>16 bars · fuller</div><div class="hot"><b>Breakdown</b>~4 bars · bass out</div><div><b>Last part</b>8 bars · loudest</div><div><b>End</b>on Am</div>
+</div>
+<p><small class="m">1 bar = 2.6 s. Everything is the same 2-bar loop, so the song lives on dynamics, drop-outs and the breakdown.</small></p>
+</section>
+
+<section id="delay">
+<h2>Is the guitar using layers of delay?</h2>
+<p><b>Yes, very likely.</b> I measured echoes in the guitar part of the Suno track. Two echo times stand out:</p>
+<ul>
+<li><b>Quarter note ≈ 650 ms</b>: the strongest repeat.</li>
+<li><b>Dotted eighth ≈ 490 ms</b>: a weaker repeat. This one is a clear delay sign, because nobody plays chops at that spacing.</li>
+</ul>
+<p>Together they create the "chop… echo… echo" cascade. There's also a wide reverb and stereo chorus on top.</p>
+<div class="note">Honest caveat: because the chops themselves repeat every beat, the quarter-note echo is partly just the rhythm. The dotted-eighth one is the real tell. Trust your ears on how many repeats you hear.</div>
+<h3>Recreate on guitar (92 BPM)</h3>
+<ul>
+<li><b>Delay 1</b>: dotted eighth, <b>488 ms</b>, 2–3 repeats, mix 20–25%. Use tap tempo if your pedal has it.</li>
+<li><b>Delay 2</b> (optional second pedal, or a dual-delay pedal): quarter note, <b>652 ms</b>, 1–2 repeats, mix about 15%.</li>
+<li>Order: guitar → chorus → delay → (delay 2) → reverb → amp.</li>
+<li>With one delay only, use the dotted eighth (488 ms). That gives most of the effect.</li>
+</ul>
+<h3>Can the keyboard do it?</h3>
+<p><b>Yes.</b> Most stage keyboards and synths have a built-in delay (look in the effects menu). If yours doesn't, run the keyboard's output through a delay pedal, the same as a guitar. In the Suno track the keys have the same echo feel.</p>
+<p><b>But live, don't put delay on everything.</b> If the guitar and keys both echo all the time, it turns to mush. The rule:</p>
+<ul>
+<li><b>Guitar skank</b>: delay on (it's the signature sound).</li>
+<li><b>Keys bubble / stabs</b>: dry, or a very short delay. They keep the groove tight.</li>
+<li><b>Keys lead lines / single notes</b>: delay on, longer. These "throws" sound great in the breakdown.</li>
+</ul>
+</section>
+
+<section id="live">
+<h2>Live plan: how the band plays it</h2>
+<p>The Suno version is 2:11, which is too short live. Stretch it to about <b>4–5 minutes</b> with the same loop and the same order of sections, each one longer:</p>
+<pre>
+SECTION          BARS   WHO PLAYS
+Count-in         1      drummer clicks 4 on sticks (92 BPM)
+Intro            8      drums + bass only; guitar joins on bar 5
+Part A           16     + guitar skank (delay on), keys bubble soft
+Part B           16     everyone, fuller; keys add stabs
+Breakdown        8      bass OUT, drums just rim/hats,
+                        guitar 1 chop per bar with delay tail,
+                        keys single-note throws with delay
+Dub drop         8      bass back IN alone + drums (no chords)
+Last part        16     everyone, loudest
+Outro            4      slow down? NO. Stay in tempo,
+                        end together on Am, beat 1
+</pre>
+<h3>Cues (decide these at rehearsal)</h3>
+<ul>
+<li><b>Leader</b>: one person (drummer or guitar) gives every cue. Nobody else changes sections.</li>
+<li><b>Into the breakdown</b>: leader raises a fist on the bar before.</li>
+<li><b>Out of the breakdown / dub drop</b>: leader nods; the bassist comes in on beat 1.</li>
+<li><b>Repeat a section</b>: one finger up = "8 more bars".</li>
+<li><b>Ending</b>: leader holds a hand up flat during the last bar; everyone hits Am on beat 1 together and stops.</li>
+</ul>
+<h3>Mix on stage</h3>
+<ul>
+<li>Loudest: <b>bass and kick</b> (reggae is built on them).</li>
+<li>Middle: snare/rim, keys bubble.</li>
+<li>Guitar skank: <b>thin and bright, not loud</b>. It should cut through, not fill.</li>
+<li>Delay tails: if the room is echoey, lower the delay mix. The room adds its own.</li>
+</ul>
+<h3>Tempo</h3>
+<p>92 BPM. Your 17 Dec recording sat at 92–94 BPM, so you're already close. The risk is speeding up in the loud last part, like on 5 Dec. Practise playing loud at the same tempo. A click in the drummer's ear (phone + earbud) is the easiest fix live.</p>
+</section>
+
+<section id="parts">
+<h2>Parts per instrument</h2>
+<div class="role">
+<span>Guitar</span><span>Skank: short chops on every "&amp;", Am | G. Bridge pickup, clean, delay + chorus + a little reverb. In the breakdown, one chop per bar and let the delay ring.</span>
+<span>Keys</span><span>Bubble or offbeat stabs, dry. Lead "throws" with delay in the breakdown. Stay out of the bass range (no low left hand).</span>
+<span>Bass</span><span>A → G every bar (the Suno bass does exactly this). Round, deep tone. Leave space and don't fill every beat. Drops out in the breakdown, comes back alone in the dub drop.</span>
+<span>Drums</span><span>Steady, relaxed groove at 92. Light hats, rim in quiet parts, full snare in Part B and the last part. Count-in and cues.</span>
+<span>Vocals</span><span>Optional. The Suno track has a vocal; if someone sings, they enter in Part A and stay silent in the breakdown.</span>
+</div>
+</section>
+
+<section id="tabs">
+<h2>Tabs</h2>
+<div class="note">The Am → G loop is certain: your 17 Dec recording and the Suno bass both show it. The exact shapes are my suggestion for the sharpest sound.</div>
+<h3>Guitar skank: high shapes (sharpest)</h3>
+<pre>
+Count:  1 &amp; 2 &amp; 3 &amp; 4 &amp;   1 &amp; 2 &amp; 3 &amp; 4 &amp;
+        Am                G
+e|------8---8---8---8-|---7---7---7---7--|
+B|------10--10--10--10|---8---8---8---8--|
+G|------9---9---9---9-|---7---7---7---7--|
+</pre>
+<h3>Guitar skank: easier shapes</h3>
+<pre>
+        Am                G
+e|------5---5---5---5-|---3---3---3---3--|
+B|------5---5---5---5-|---3---3---3---3--|
+G|------5---5---5---5-|---4---4---4---4--|
+</pre>
+<h3>Breakdown guitar (1 chop + delay)</h3>
+<pre>
+        Am                G
+e|------8-------------|---7--------------|
+B|------10------------|---8--------------|
+G|------9-------------|---7--------------|
+        ^ chop on the first "&amp;", let the delay repeat
+</pre>
+<h3>Keys: offbeat stabs (easy)</h3>
+<pre>
+Right hand, on every "&amp;", short:
+  Am:  C  E  A    (or C E G for an Am7 sound)
+  G:   B  D  G    (or B D F# for a softer Gmaj7 sound)
+Left hand: nothing (the bass covers it)
+</pre>
+<h3>Keys: organ bubble</h3>
+<pre>
+          1   e   &amp;   a    2   e   &amp;   a    (same for 3 and 4)
+Left:     -   x   -   x    -   x   -   x      A+E / G+D, very short
+Right:    -   -   X   -    -   -   X   -      full chord on "&amp;"
+</pre>
+<h3>Bass</h3>
+<pre>
+        Am                      G
+E|---5-----------5---------|---3-----------3---------|
+   (A on beat 1, again on 3)   (G on beat 1, again on 3)
+Start simple like this, then copy the Suno bass's feel.
+</pre>
+</section>
+
+<section id="practice">
+<h2>Personal practice (20–30 min a day, about a week)</h2>
+<ul class="check">
+<li><label><input type="checkbox"> <span><b>Day 1</b>: Am and G shapes on the click at 60. Chop only on "&amp;". Every chop stops dead.</span></label></li>
+<li><label><input type="checkbox"> <span><b>Day 2</b>: 70 BPM, then 80. Two clean minutes before speeding up. Record 1 min on your phone.</span></label></li>
+<li><label><input type="checkbox"> <span><b>Day 3</b>: 92 BPM, 3 minutes non-stop. Then dial in the delay at 488 ms and play with it. Adjust the mix until the echoes sit between the chops, not on top of them.</span></label></li>
+<li><label><input type="checkbox"> <span><b>Day 4</b>: play along with the track from 0:00 to the end.</span></label></li>
+<li><label><input type="checkbox"> <span><b>Day 5</b>: breakdown practice: 1 chop per bar with the delay ringing, then back in exactly on beat 1.</span></label></li>
+<li><label><input type="checkbox"> <span><b>Day 6</b>: dynamics: soft in Part A, loud in the last part, with the <b>same tempo</b>. Check against the click.</span></label></li>
+<li><label><input type="checkbox"> <span><b>Day 7</b>: run the full live structure (4–5 min) alone with a click.</span></label></li>
+</ul>
+</section>
+
+<section id="rehearsals">
+<h2>Band rehearsals</h2>
+<h3>Rehearsal 1: groove</h3>
+<ul>
+<li>Drums + bass only: the A → G loop at 92 for 5 minutes. Lock it.</li>
+<li>Add the guitar skank (no effects first), then the keys.</li>
+<li>Record 2 minutes and send it to me; I'll check the offbeat timing.</li>
+</ul>
+<h3>Rehearsal 2: structure</h3>
+<ul>
+<li>Agree on the leader and the hand cues.</li>
+<li>Run the live structure section by section; practise just the breakdown → dub drop → last part five times.</li>
+<li>Now turn the effects on and balance the volumes (bass and kick loudest, guitar thin).</li>
+</ul>
+<h3>Rehearsal 3: run-throughs</h3>
+<ul>
+<li>Three full run-throughs without stopping, recorded.</li>
+<li>Listen back together: where did the tempo move? Did everyone hit the ending?</li>
+</ul>
+</section>
+
+<section id="gear">
+<h2>Gear checklist</h2>
+<ul>
+<li><b>Guitar</b>: SG, bridge pickup, tone on 10. Fender tube head clean: treble 7–8, mids 5–6, bass 3–4.</li>
+<li><b>Pedals</b>: chorus → delay (dotted 8th, 488 ms) → optional delay 2 (quarter, 652 ms) → reverb (short, 20–25% mix).</li>
+<li><b>Stereo chorus live</b>: one amp = mono. For width, send output L to your amp and output R to the PA or a second amp.</li>
+<li><b>To buy first</b>: a delay with tap tempo (or a dual delay for both layers). Then a compressor for even chops.</li>
+<li><b>Keys</b>: built-in delay for lead throws only; bubble and stabs dry.</li>
+<li><b>Drummer</b>: phone metronome at 92 + one earbud.</li>
+</ul>
+</section>
+</div>
+<script>
+document.querySelectorAll('.seek').forEach(function(b){b.onclick=function(){var a=document.getElementById('t');var go=function(){a.currentTime=+b.dataset.t;a.play();};if(a.readyState>=1)go();else{a.addEventListener('loadedmetadata',go,{once:true});a.load();}};});
+</script>
+</body>
+</html>
