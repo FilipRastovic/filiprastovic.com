@@ -1,0 +1,510 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Iron Siege</title>
+<style>
+  :root{--ink:#10232a;--bone:#f4e6c3;--red:#e2401f;--gold:#ffb02e}
+  html,body{margin:0;height:100%;overflow:hidden;background:#2a5a61;color:var(--bone);font:700 16px/1.3 "Avenir Next Condensed","Arial Narrow",system-ui,sans-serif;user-select:none}
+  canvas{display:block;position:fixed;inset:0;width:100%;height:100%}
+  #top{position:fixed;top:18px;left:24px;right:24px;display:flex;justify-content:space-between;align-items:flex-start;pointer-events:none}
+  #score{font-size:64px;font-weight:800;line-height:.9;font-variant-numeric:tabular-nums}
+  #rockets,#targets{display:flex;gap:5px;margin-top:8px}
+  #rockets i{width:8px;height:20px;border-radius:5px 5px 0 0;background:var(--bone)}
+  #rockets i.used{background:#10232a80}
+  #right{text-align:right;font-size:20px}
+  #town{margin-top:8px;font-size:18px;font-variant-numeric:tabular-nums}
+  #over p{max-width:min(760px,90vw)}
+  #town,#mission,#score,#streak{-webkit-text-stroke:6px var(--ink);paint-order:stroke fill}
+  #targets{justify-content:flex-end;gap:8px}
+  #targets i{width:24px;height:24px;background:var(--red);border:3px solid var(--ink);box-sizing:border-box;clip-path:polygon(0 0,100% 0,50% 100%)}
+  #targets i.done{background:var(--ink);opacity:.5}
+  #lastlabel{display:none;position:fixed;left:0;top:0;pointer-events:none;background:var(--ink);padding:1px 9px}
+  #angle{position:fixed;bottom:82px;left:0;right:0;text-align:center;pointer-events:none;font-variant-numeric:tabular-nums;-webkit-text-stroke:5px var(--ink);paint-order:stroke fill}
+  #force{position:fixed;bottom:54px;left:50%;width:min(460px,80vw);height:18px;margin-left:calc(min(460px,80vw) / -2);background:var(--ink)}
+  #ffill{height:100%;background:var(--gold);clip-path:inset(0 100% 0 0)}
+  #last{display:none;position:absolute;top:-6px;width:5px;height:30px;margin-left:-2.5px;background:var(--bone)}
+  #keys{position:fixed;bottom:14px;left:0;right:0;text-align:center;pointer-events:none}
+  kbd{font:inherit;background:var(--ink);padding:2px 9px;margin:0 3px 0 16px}
+  #pop{position:fixed;left:0;top:0;pointer-events:none;font-size:46px;font-weight:800;line-height:1;white-space:nowrap;opacity:0;-webkit-text-stroke:8px var(--ink);paint-order:stroke fill}
+  #over{position:fixed;inset:0;display:none;place-content:center;text-align:center;background:#10232ad0}
+  #over h1{font-size:64px;font-weight:800;line-height:1;margin:0}
+  #over p{font-size:22px;margin:12px 0 24px}
+  #streak{font-size:34px;color:var(--gold);margin-left:14px;font-weight:800}
+  #cards{display:flex;gap:14px;justify-content:center;flex-wrap:wrap;margin:0 16px}
+  #over button.card{width:210px;text-align:left;background:var(--bone);padding:16px 18px;font-size:17px;font-weight:600;justify-self:auto}
+  #over button.card strong{display:block;font-size:24px;line-height:1.1;font-weight:800;margin-bottom:6px}
+  #over button.card:hover,#over button.card:focus-visible{background:var(--gold)}
+  #over button{font:inherit;font-size:20px;color:var(--ink);background:var(--gold);border:0;padding:12px 28px;cursor:pointer;justify-self:center}
+  #over button:focus-visible{outline:3px solid var(--bone);outline-offset:3px}
+</style>
+</head>
+<body>
+<div id="top">
+  <div><div><span id="score">0</span><span id="streak"></span></div><div id="rockets"></div></div>
+  <div id="right"><span id="mission"></span><div id="targets"></div><div id="town"></div></div>
+</div>
+<div id="pop" role="status"></div>
+<div id="lastlabel">Previous shot</div>
+<div id="angle"></div>
+<div id="force"><div id="ffill"></div><div id="last"></div></div>
+<div id="keys"><kbd id="karrows">↑ ↓</kbd> <span id="kmove">tilt launcher</span> <kbd id="kspace">Hold Space</kbd> <span id="kdo">force, release to fire</span> <span id="kshift"><kbd>Shift</kbd> fine tilt</span></div>
+<div id="over"><h1 id="oh"></h1><p id="op"></p><div id="cards"></div><button id="ob"></button></div>
+<script src="three.min.js"></script>
+<script src="sim.js"></script>
+<script>
+'use strict';
+/* Performance rules for this file
+   - nothing is drawn while nothing moves
+   - 60 fps cap, pixel budget, and resolution drops by itself if frames get slow
+   - everything is merged or instanced; no buffers are created after loading
+   - the shadow map is redrawn on events, not every frame */
+const $ = id => document.getElementById(id), V = (x, y, z) => new THREE.Vector3(x, y, z);
+const rnd = (a, b) => a + Math.random() * (b - a), { S } = Sim;
+const HIT = 100, CLEAN = 250, MISS = 50, SPARE = 25, CARE = 500, PIXELS = 1.6e6, calm = matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+const renderer = new THREE.WebGLRenderer({ antialias: true, powerPreference: 'low-power' });
+renderer.shadowMap.enabled = true;
+renderer.shadowMap.type = THREE.PCFShadowMap;
+renderer.shadowMap.autoUpdate = false;
+document.body.prepend(renderer.domElement);
+const scene = new THREE.Scene();
+scene.background = new THREE.Color(0x2a5a61);
+scene.add(new THREE.HemisphereLight(0xe8f2ea, 0x8fb0a4, 1.9));
+const sun = new THREE.DirectionalLight(0xfff0d0, 1.9);
+sun.position.set(139, 85, 65); sun.target.position.set(92, 0, 0); sun.castShadow = true;
+sun.shadow.mapSize.set(2048, 1024); sun.shadow.bias = -.002; sun.shadow.normalBias = .12;
+Object.assign(sun.shadow.camera, { left: -160, right: 160, top: 60, bottom: -60, near: 1, far: 320 });
+scene.add(sun, sun.target);
+
+// Fixed side-on camera that always fits the whole battlefield
+const camera = new THREE.PerspectiveCamera(22, 1, 20, 900), home = V(0, 0, 0), look = V(94, 60, 0);
+let quality = 1;
+function resize() {
+  const w = innerWidth, h = innerHeight, a = w / h, tan = Math.tan(11 * Math.PI / 180), half = Math.max(84, 160 / a), d = half / tan; look.y = half * .74;
+  camera.aspect = a; camera.far = d + 600; home.set(look.x, look.y + d * .12, d); camera.updateProjectionMatrix();
+  renderer.setPixelRatio(Math.min(devicePixelRatio, Math.sqrt(PIXELS / (w * h))) * quality);
+  renderer.setSize(w, h, false); wake();
+}
+
+// ---------- look: two-tone shading with ink outlines ----------
+const INK = 0x10232a, tones = new THREE.DataTexture(new Uint8Array([70, 70, 255, 255]), 4, 1, THREE.RedFormat);
+tones.minFilter = tones.magFilter = THREE.NearestFilter; tones.needsUpdate = true;
+const toon = o => new THREE.MeshToonMaterial({ gradientMap: tones, ...o });
+const inkMat = new THREE.MeshBasicMaterial({ color: INK, side: THREE.BackSide });
+// ---------- merged static models ----------
+class Model {
+  constructor() { this.p = []; this.n = []; this.c = []; }
+  add(geo, color, m) {
+    const g = geo.index ? geo.toNonIndexed() : geo; if (m) g.applyMatrix4(m);
+    const c = new THREE.Color(color), P = g.attributes.position.array, N = g.attributes.normal.array;
+    for (let i = 0; i < P.length; i++) { this.p.push(P[i]); this.n.push(N[i]); }
+    for (let i = 0; i < P.length / 3; i++) this.c.push(c.r, c.g, c.b);
+    return this;
+  }
+  box(w, h, d, x, y, z, c, rz = 0) { return this.add(new THREE.BoxGeometry(w, h, d), c, new THREE.Matrix4().makeRotationZ(rz).setPosition(x, y, z)); }
+  beam(a, b, t, c) {
+    const q = new THREE.Quaternion().setFromUnitVectors(V(0, 1, 0), b.clone().sub(a).normalize());
+    return this.add(new THREE.BoxGeometry(t, a.distanceTo(b), t), c, new THREE.Matrix4().compose(a.clone().add(b).multiplyScalar(.5), q, V(1, 1, 1)));
+  }
+  disc(r, d, x, y, z, c) { return this.add(new THREE.CylinderGeometry(r, r, d, 10), c, new THREE.Matrix4().makeRotationX(Math.PI / 2).setPosition(x, y, z)); }
+  plate(pts, depth, z, c, bevel = .6) { // side-view outline pushed out in depth, with chamfered edges
+    const s = new THREE.Shape(pts.map(p => new THREE.Vector2(p[0], p[1])));
+    return this.add(new THREE.ExtrudeGeometry(s, { depth: depth - 2 * bevel, bevelEnabled: true, bevelSize: bevel, bevelThickness: bevel, bevelOffset: -bevel, bevelSegments: 1 }), c, new THREE.Matrix4().setPosition(0, 0, z - depth / 2 + bevel));
+  }
+  mesh(shadow) {
+    const g = new THREE.BufferGeometry();
+    g.setAttribute('position', new THREE.Float32BufferAttribute(this.p, 3)); g.setAttribute('normal', new THREE.Float32BufferAttribute(this.n, 3)); g.setAttribute('color', new THREE.Float32BufferAttribute(this.c, 3));
+    const m = new THREE.Mesh(g, toon({ vertexColors: true })); m.castShadow = m.receiveShadow = !!shadow; return m;
+  }
+  inked(t) { // solid plus a slightly inflated, inside-out copy as its outline
+    const solid = this.mesh(true), g = new THREE.BufferGeometry(), sums = new Map(), k = i => [0, 1, 2].map(j => Math.round(this.p[i + j] * 100)).join();
+    for (let i = 0; i < this.p.length; i += 3) { const v = sums.get(k(i)) || V(0, 0, 0); v.x += this.n[i]; v.y += this.n[i + 1]; v.z += this.n[i + 2]; sums.set(k(i), v); }
+    for (const v of sums.values()) v.normalize();
+    const q = []; for (let i = 0; i < this.p.length; i += 3) { const v = sums.get(k(i)); q.push(this.p[i] + v.x * t, this.p[i + 1] + v.y * t, this.p[i + 2] + v.z * t); }
+    g.setAttribute('position', new THREE.Float32BufferAttribute(q, 3)); solid.add(new THREE.Mesh(g, inkMat)); return solid;
+  }
+}
+// land: flat, unlit layers like a screen print
+{
+  const g = new THREE.Mesh(new THREE.PlaneGeometry(1800, 500), toon({ color: 0x5c9482 }));
+  g.rotation.x = -Math.PI / 2; g.position.set(92, 0, -120); g.receiveShadow = true; scene.add(g);
+  const road = new THREE.Mesh(new THREE.PlaneGeometry(1800, 8), toon({ color: 0x3f7569 }));
+  road.rotation.x = -Math.PI / 2; road.position.set(92, .08, 11); road.receiveShadow = true; scene.add(road);
+  const far = new Model();
+  let r0 = 0; // big banded sun
+  for (const [r, c] of [[42, 0xf4e6c3], [68, 0x8fbcaa], [102, 0x649c93], [146, 0x477f80], [200, 0x376b70]]) { far.add(r0 ? new THREE.RingGeometry(r0, r, 64) : new THREE.CircleGeometry(r, 64), c, new THREE.Matrix4().setPosition(205, 128, -330)); r0 = r; }
+  for (const [z, base, amp, col] of [[-110, 14, 9, 0x2f6a65], [-190, 32, 17, 0x23545a], [-290, 58, 28, 0x1b444d]]) {
+    const pts = [[-500, -4]]; for (let x = -500; x <= 700; x += 34) pts.push([x, base + amp * Math.sin(x * .013 + z) + rnd(0, amp * .6)]); pts.push([700, -4]);
+    far.plate(pts, 6, z, col, 1);
+  }
+  for (let i = 0; i < 110; i++) { // silhouettes, scenery only
+    const x = rnd(-150, 330), z = rnd(-95, -22), w = rnd(4, 7), c = z < -60 ? 0x447c71 : 0x3a6f66;
+    if (i % 2) far.plate([[x - w / 2, 0], [x + w / 2, 0], [x + w / 2, 3], [x, 5.6], [x - w / 2, 3]], 3, z, c, .1);
+    else far.add(new THREE.ConeGeometry(2, 7.5, 5), c, new THREE.Matrix4().setPosition(x, 3.7, z));
+  }
+  const fm = far.mesh(false); fm.material = new THREE.MeshBasicMaterial({ vertexColors: true }); scene.add(fm);
+}
+// the walker
+const STEEL = 0x6f8a8c, LIGHT = 0xa9bdb4, DARK = 0x2b444c, RUST = 0xe0a23a, HOLE = 0x10232a, RED = 0xffb02e, LAMP = 0xf4e6c3;
+const launcher = new THREE.Group();
+{
+  const m = new Model(), X = -42, glow = new Model();
+  for (const s of [-1, 1]) for (const q of [-1, 1]) { // four piston legs on crawler feet
+    const fx = X + q * 10, fz = s * 6.5;
+    m.plate([[fx - 5, 0], [fx + 5, 0], [fx + 5.6, 1.2], [fx + 3.8, 3], [fx - 3.8, 3], [fx - 5.6, 1.2]], 4.4, fz, DARK, .3);
+    for (let k = -4; k <= 4; k += 1.6) m.box(.7, 1.7, 4.7, fx + k, 1.1, fz, RUST);
+    m.box(4.4, 1.2, 3, fx, 3.4, fz, STEEL);
+    m.beam(V(fx, 3.5, fz), V(fx + q * 1.4, 8, fz), 2, STEEL).beam(V(fx + q * 1.4, 8, fz), V(X + q * 5, 12, s * 4), 2.4, LIGHT);
+    m.beam(V(fx - q * 2, 3.6, fz + s * .9), V(X + q * 5.4, 10.6, s * 5), .7, DARK).beam(V(fx - q * 3, 3.6, fz), V(X + q * 4, 10.4, s * 4.6), .5, LIGHT);
+    m.disc(1.5, 2.8, fx + q * 1.4, 8, fz, DARK);
+  }
+  m.plate([[X - 11, 10], [X - 8, 8.6], [X + 7, 8.6], [X + 9, 10], [X + 9, 13.5], [X - 9, 13.5]], 10, 0, STEEL);
+  // two fixed missile pods, stacked under the main tube
+  for (const [y, len] of [[10.6, 14], [15.2, 12]]) {
+    const x0 = X + 2, x1 = x0 + len;
+    m.plate([[x0, y - 1.9], [x1 - .8, y - 1.9], [x1, y - 1.2], [x1, y + 1.2], [x1 - .8, y + 1.9], [x0, y + 1.9]], 9.5, 0, STEEL, .5);
+    for (const t of [.3, .62, .93]) m.box(.6, 4.1, 9.8, x0 + len * t, y, 0, DARK);
+    for (const z of [-3, -1, 1, 3]) m.box(.2, 2.1, 1.5, x1 + .05, y, z, HOLE);
+    m.box(len * .9, .25, .25, x0 + len / 2, y + 2.6, 5, RUST);
+  }
+  // faceted command hull
+  m.plate([[X - 14, 17], [X - 10, 13.4], [X - 2, 13], [X + 2.2, 16], [X + 2.4, 19], [X - 2, 23.4], [X - 10, 24.6], [X - 14, 22]], 13, 0, LIGHT, 1.8);
+  m.box(9, .5, 13.4, X - 7, 18.6, 0, DARK).box(5, 2, 8, X - 8, 25, 0, STEEL).box(2.4, 1.2, 5, X - 4, 24.4, 0, RUST);
+  for (const q of [-11, -7.5, -4]) m.box(1, 4, .7, X + q, 16, 6.3, STEEL, .25);
+  // launcher mast
+  const P = Sim.PIVOT;
+  for (const z of [-2.6, 2.6]) { m.beam(V(P.x - 3, 13, z), V(P.x, P.y, z), 1.3, DARK).beam(V(P.x + 3, 13, z), V(P.x, P.y, z), 1.3, DARK); m.disc(1.5, 1, P.x, P.y, z + Math.sign(z) * .4, STEEL); }
+  // masts and dish
+  m.box(.2, 6, .2, X - 10, 28, 2, DARK).box(.2, 4, .2, X - 8, 27.5, -2, DARK).box(3, 1.2, .2, X - 8, 29.5, -2, STEEL, .25);
+  for (const [x, y, z] of [[X - 10, 31, 2], [X - 12, 20.5, 6.7], [X - 1, 17, 6.7], [X - 6, 21.5, 6.7], [X + 5, 11, 5.1]]) glow.box(.45, .45, .45, x, y, z, RED);
+  for (const [x, y, z] of [[X - 9, 17.5, 6.7], [X - 4, 19.8, 6.7], [X - 7, 12, 5.2], [X + 8, 15.5, 5.1]]) glow.box(.4, .4, .4, x, y, z, LAMP);
+  scene.add(m.inked(.28)); const gm = glow.mesh(false); gm.material = new THREE.MeshBasicMaterial({ vertexColors: true }); scene.add(gm);
+  // the tube you aim
+  const t = new Model(), B = Sim.BARREL;
+  t.plate([[-5, -1.5], [-4, -2.2], [B - .8, -2.2], [B, -1.6], [B, 1.6], [B - .8, 2.2], [-4, 2.2], [-5, 1.2]], 4.4, 0, LIGHT, .5);
+  for (const x of [-2.6, 2, 5, B - .9]) t.box(.8, 4.8, 4.8, x, 0, 0, DARK);
+  t.box(.2, 3, 3, B + .05, 0, 0, HOLE).box(9, .5, 4.6, 2, .9, 0, RUST);
+  launcher.position.set(P.x, P.y, 0); launcher.add(t.inked(.28)); scene.add(launcher);
+}
+
+// ---------- instanced things ----------
+const M = new THREE.Matrix4(), Q = new THREE.Quaternion(), E = new THREE.Euler(), A = V(0, 0, 0), B3 = V(1, 1, 1), C = new THREE.Color();
+function instanced(geo, mat, n) { const m = new THREE.InstancedMesh(geo, mat, n); m.frustumCulled = false; for (let i = 0; i < n; i++) m.setColorAt(i, C.set(0xffffff)); m.count = 0; scene.add(m); return m; }
+const blocks = instanced(new THREE.BoxGeometry(1, 1, 1), toon({}), Sim.CAP);
+blocks.castShadow = blocks.receiveShadow = true;
+const ink = new THREE.InstancedMesh(new THREE.BoxGeometry(1.44, 1.44, 1.44), inkMat, 1); // outlines reuse the blocks' own positions
+ink.instanceMatrix = blocks.instanceMatrix; ink.frustumCulled = false; scene.add(ink);
+function syncBlocks() {
+  if (!S.dirty.size) return;
+  for (const i of S.dirty) {
+    const s = Sim.state[i] === 3 ? 0 : Sim.state[i] === 0 ? 1 : .88;
+    M.compose(A.set(Sim.x[i], Sim.y[i], Sim.z[i]), Q.setFromEuler(E.set(Sim.rx[i], Sim.ry[i], Sim.rz[i])), B3.setScalar(s)); blocks.setMatrixAt(i, M);
+    if (Sim.charred[i]) { blocks.setColorAt(i, C.set(Sim.color[i]).multiplyScalar(.4)); blocks.instanceColor.needsUpdate = true; }
+  }
+  S.dirty.clear(); blocks.instanceMatrix.needsUpdate = true;
+}
+// chunky low-poly smoke and fire: opaque, so no costly transparent layers
+const PN = 200, puffs = instanced(new THREE.IcosahedronGeometry(1, 0), new THREE.MeshBasicMaterial({ fog: false }), PN), P = [];
+for (let i = 0; i < PN; i++) P.push({ t: 1, life: 1, x: 0, y: 0, z: 0, vx: 0, vy: 0, vz: 0, size: 0, hot: 0, r: 0 });
+let pn = 0, livePuffs = 0;
+function puff(x, y, z, vx, vy, vz, life, size, hot) { Object.assign(P[pn], { t: 0, life, x, y, z, vx, vy, vz, size, hot, r: rnd(0, 6) }); pn = (pn + 1) % PN; }
+const FIRE = new THREE.Color(0xfff3cf), EMBER = new THREE.Color(0xffa02e), SOOT = new THREE.Color(0x17333a), DUST = new THREE.Color(0xd6c6a2);
+function stepPuffs(dt) {
+  livePuffs = 0;
+  for (const p of P) {
+    if (p.t >= p.life) continue;
+    p.t += dt; const k = p.t / p.life; if (k >= 1) continue;
+    const drag = Math.max(0, 1 - 2.2 * dt); p.vx *= drag; p.vy *= drag; p.vz *= drag; p.x += p.vx * dt; p.y += p.vy * dt; p.z += p.vz * dt;
+    const s = p.size * Math.min(1, k * 7 + .35) * (1 - k * k);
+    M.compose(A.set(p.x, p.y, p.z), Q.setFromEuler(E.set(p.r, p.r + k, 0)), B3.setScalar(s)); puffs.setMatrixAt(livePuffs, M);
+    if (!p.hot) C.copy(DUST); else if (k < .25) C.lerpColors(FIRE, EMBER, k * 4); else C.lerpColors(EMBER, SOOT, Math.min(1, (k - .25) * 4));
+    puffs.setColorAt(livePuffs++, C);
+  }
+  puffs.count = livePuffs; puffs.instanceMatrix.needsUpdate = puffs.instanceColor.needsUpdate = true;
+}
+// aiming: only a small crosshair by the barrel, and the force swelling towards it. No prediction.
+const overlay = c => new THREE.MeshBasicMaterial({ color: c, depthTest: false, transparent: true, fog: false });
+const SIGHT = 13, sight = new THREE.Group(); scene.add(sight);
+for (const [c, w, order] of [[INK, 1.1, 5], [0xf4e6c3, .5, 6]]) {
+  const add = (g, x = 0, y = 0) => { const m = new THREE.Mesh(g, overlay(c)); m.position.set(x, y, 0); m.renderOrder = order; sight.add(m); };
+  add(new THREE.RingGeometry(1.7 - w / 2, 1.7 + w / 2, 24));
+  for (const [x, y] of [[1, 0], [-1, 0], [0, 1], [0, -1]]) add(new THREE.PlaneGeometry(x ? 1.5 + w / 2 : w, y ? 1.5 + w / 2 : w), x * 2.3, y * 2.3);
+}
+const swell = instanced(new THREE.CircleGeometry(1, 16), overlay(0xffffff), 12); swell.renderOrder = 4;
+for (let i = 0; i < 12; i++) swell.setColorAt(i, C.set(0xfff3cf).lerp(new THREE.Color(0xff8a1e), i / 11));
+// faint trail of the previous shot, to correct from
+const ghost = instanced(new THREE.CircleGeometry(1, 10), overlay(0xf4e6c3), 80), path = []; ghost.material.opacity = .5; ghost.renderOrder = 3;
+const landed = new THREE.Group(), peak = V(0, 0, 0); scene.add(landed); // X where it came down
+for (const [c, w, l, order] of [[INK, 2, 8.4, 8], [0xf4e6c3, 1, 7.4, 9]]) for (const r of [1, -1]) { const m = new THREE.Mesh(new THREE.PlaneGeometry(l, w), overlay(c)); m.rotation.z = r * Math.PI / 4; m.renderOrder = order; landed.add(m); }
+function drawGhostLabel() { // sits on the highest point of the old trail; steps back while you charge the next shot
+  const on = mode === 'aim' && ghost.count > 0, e = $('lastlabel'); ghost.visible = landed.visible = on; e.style.display = on ? 'block' : 'none'; if (!on) return;
+  ghost.material.opacity = charge === null ? .6 : .3; e.style.opacity = charge === null ? 1 : .6;
+  camera.updateMatrixWorld(); const p = A.copy(peak).project(camera);
+  e.style.transform = `translate(${Math.max(70, (p.x + 1) / 2 * innerWidth)}px,${Math.max(96, (1 - p.y) / 2 * innerHeight - 12)}px) translate(-50%,-100%)`;
+}
+function setGhost() { // the path the rocket really flew, steering included
+  const e = { x: path[path.length - 2], y: path[path.length - 1] }; let len = 0, run = 0, n = 0;
+  const step = i => Math.hypot(path[i] - path[i - 2], path[i + 1] - path[i - 1]);
+  for (let i = 2; i < path.length; i += 2) len += step(i);
+  const gap = Math.max(4, len / 78);
+  for (let i = 2; i < path.length && n < 79; i += 2) if ((run += step(i)) >= gap) { run -= gap; ghost.setMatrixAt(n++, M.makeScale(.55, .55, 1).setPosition(path[i], path[i + 1], 0)); }
+  landed.position.set(e.x, e.y, 0); peak.set(path[0], path[1], 0);
+  for (let i = 0; i < path.length; i += 2) if (path[i + 1] > peak.y) peak.set(path[i], path[i + 1], 0);
+  ghost.count = n; ghost.instanceMatrix.needsUpdate = true;
+}
+// guidance view during the dive: a dashed line to the impact point and a ring around it
+const laser = instanced(new THREE.CircleGeometry(.4, 8), overlay(0xf4e6c3), 40), guide = [], mark = new THREE.Group(); laser.renderOrder = 10; scene.add(mark);
+for (const [c, w, order] of [[INK, 1.5, 10], [0xffffff, .6, 11]]) {
+  const mat = overlay(c), add = (g, x = 0, y = 0) => { const m = new THREE.Mesh(g, mat); m.position.set(x, y, 0); m.renderOrder = order; mark.add(m); };
+  add(new THREE.RingGeometry(Sim.BLAST - w / 2, Sim.BLAST + w / 2, 32)); for (const s of [-1, 1]) { add(new THREE.PlaneGeometry(2 + w / 2, w), s * 4.2, 0); add(new THREE.PlaneGeometry(w, 2 + w / 2), 0, s * 4.2); }
+  if (c !== INK) mark.tint = mat;
+}
+const TINT = { target: 0xffb02e, town: 0xffffff, fuel: 0xffffff, clear: 0x9fd0c0 };
+function drawGuide() {
+  const on = !!aim && rockets.length > 0; laser.visible = mark.visible = on; if (!on) return;
+  mark.position.set(aim.x, aim.y, 0); mark.tint.color.set(TINT[aim.what]); mark.rotation.z = aim.what === 'target' ? 0 : Math.PI / 4; // a cross when it is not on target
+  let n = 0, run = 0;
+  for (let i = 2; i < guide.length && n < 40; i += 2) { run += Math.hypot(guide[i] - guide[i - 2], guide[i + 1] - guide[i - 1]); if (run > 2.6) { run = 0; laser.setMatrixAt(n++, M.makeTranslation(guide[i], guide[i + 1], 0)); } }
+  laser.count = n; laser.instanceMatrix.needsUpdate = true;
+}
+// where the last shot was pointing
+const lastSight = new THREE.Mesh(new THREE.RingGeometry(1.2, 1.7, 20), overlay(0xf4e6c3)), lastLine = new THREE.Mesh(new THREE.PlaneGeometry(SIGHT - 3, .4), overlay(0xf4e6c3));
+for (const m of [lastSight, lastLine]) { m.material.opacity = .55; m.renderOrder = 3; scene.add(m); }
+// estimated landing band while the force builds: one on the ground, one at the height of each airship
+const bands = [0, 1, 2].map(() => {
+  const g = new THREE.Group(), add = o => { const m = new THREE.Mesh(new THREE.PlaneGeometry(1, 1), overlay(0xffb02e)); m.material.opacity = o; m.renderOrder = 7; g.add(m); return m; };
+  scene.add(g); return { g, fill: add(.24), base: add(1), l: add(1), r: add(1) };
+});
+function drawBands() {
+  const heights = charge === null ? [] : [5, ...S.targets.filter(t => t.ship && t.alive).map(t => t.top - 4)];
+  bands.forEach((b, i) => {
+    const z = i < heights.length ? Sim.zone(charge, ang, heights[i], seen, phase, .8 ** has('spotter')) : null;
+    b.g.visible = !!z; if (!z) return;
+    const tall = i ? 12 : 22, y = i ? heights[i] : 9; // the ground band reaches down to the road
+    b.g.position.set(z.x, y, 0); b.fill.scale.set(z.half * 2, tall, 1);
+    b.base.scale.set(z.half * 2, 1.2, 1); b.base.position.y = -tall / 2;
+    for (const [m, s] of [[b.l, -1], [b.r, 1]]) { m.scale.set(.9, tall, 1); m.position.x = s * z.half; }
+  });
+}
+function drawAim() {
+  drawBands();
+  lastSight.visible = lastLine.visible = mode === 'aim' && lastAng !== null;
+  if (lastAng !== null) {
+    const c = Math.cos(lastAng), s = Math.sin(lastAng), put = (m, d) => m.position.set(Sim.PIVOT.x + c * (Sim.BARREL + d), Sim.PIVOT.y + s * (Sim.BARREL + d), 0);
+    put(lastSight, SIGHT); put(lastLine, SIGHT / 2); lastLine.rotation.z = lastAng;
+  }
+  const inFlight = { target: 'On target', town: 'Will hit the town', fuel: 'Will set off the fuel', clear: 'Open ground' };
+  const deg = a => Math.round(a * 180 / Math.PI) + '\u00b0', text = mode === 'flight' ? (aim ? inFlight[aim.what] : 'Climbing') : `Angle ${deg(ang)}` + (lastAng === null || mode === 'flight' ? '' : `, previous shot ${deg(lastAng)}`);
+  if (text !== angleText) $('angle').textContent = angleText = text;
+  sight.visible = mode === 'aim'; swell.count = charge === null ? 0 : Math.ceil(charge * 12);
+  const c = Math.cos(ang), s = Math.sin(ang), at = d => [Sim.PIVOT.x + c * (Sim.BARREL + d), Sim.PIVOT.y + s * (Sim.BARREL + d)];
+  sight.position.set(...at(SIGHT), 0);
+  for (let i = 0; i < swell.count; i++) { const r = .45 + i * .13; swell.setMatrixAt(i, M.makeScale(r, r, 1).setPosition(...at(1 + i * .95), 0)); }
+  swell.instanceMatrix.needsUpdate = true;
+}
+// one arrow floating over each target that is still standing
+const arrow = (r, c, order) => { const m = instanced(new THREE.CircleGeometry(r, 3), overlay(c), 8); m.renderOrder = order; return m; };
+const arrows = [arrow(5.2, INK, 2), arrow(3.4, 0xe2401f, 3)];
+function drawArrows() {
+  const live = S.targets.filter(t => t.alive);
+  for (const a of arrows) { live.forEach((t, i) => a.setMatrixAt(i, M.makeRotationZ(-Math.PI / 2).setPosition(t.x, t.top + 7, 0))); a.count = live.length; a.instanceMatrix.needsUpdate = true; }
+}
+const rocketMesh = new Model().add(new THREE.CylinderGeometry(.5, .5, 2.6, 8), 0xf4e6c3, new THREE.Matrix4().makeRotationZ(-Math.PI / 2)).add(new THREE.ConeGeometry(.5, 1.2, 8), RED, new THREE.Matrix4().makeRotationZ(-Math.PI / 2).setPosition(1.9, 0, 0)).box(.8, 1.9, .15, -1.1, 0, 0, RUST).box(.8, .15, 1.9, -1.1, 0, 0, RUST).mesh(false);
+const rocketMeshes = [0, 1, 2, 3, 4].map(() => { const m = rocketMesh.clone(); m.visible = false; scene.add(m); return m; });
+
+// ---------- sound ----------
+let ac, buf;
+function sound(f0, f1, dur, vol) {
+  try {
+    if (!ac) { ac = new AudioContext(); buf = ac.createBuffer(1, ac.sampleRate * 2, ac.sampleRate); const d = buf.getChannelData(0); for (let i = 0; i < d.length; i++) d[i] = Math.random() * 2 - 1; }
+    if (ac.state === 'suspended') ac.resume();
+    const t = ac.currentTime, s = ac.createBufferSource(), f = ac.createBiquadFilter(), g = ac.createGain();
+    s.buffer = buf; f.type = 'lowpass'; f.frequency.setValueAtTime(f0, t); f.frequency.exponentialRampToValueAtTime(f1, t + dur);
+    g.gain.setValueAtTime(vol, t); g.gain.exponentialRampToValueAtTime(.0001, t + dur); s.connect(f).connect(g).connect(ac.destination); s.start(t); s.stop(t + dur);
+  } catch (e) { /* the game works without sound */ }
+}
+
+function chime(step) { // rises with the streak
+  try {
+    if (!ac) return; const t = ac.currentTime + .12, g = ac.createGain(); g.connect(ac.destination); g.gain.setValueAtTime(.12, t); g.gain.exponentialRampToValueAtTime(.0001, t + .5);
+    [0, 7].forEach((n, i) => { const o = ac.createOscillator(); o.type = 'triangle'; o.frequency.value = 330 * 2 ** ((step * 2 + n) / 12); o.connect(g); o.start(t + i * .08); o.stop(t + .5); });
+  } catch (e) { /* the game works without sound */ }
+}
+
+// ---------- game ----------
+let mode = 'aim', charge = null, ang = .75, ammo = 0, level = 1, score = 0, streak = 0, shotTown = 0, aim = null, kills = 0, pace = 1, zoomed = 0, drift = 0, rockets = [], wait = 0, recoil = 0, shake = 0, trail = 0, shadowDue = false;
+let lastAng = null, phase = 0, seen = [], angleText = '';
+const held = {}, focus = V(0, 0, 0), lookNow = V(0, 0, 0);
+let gear = {};
+const UPGRADES = {
+  fuse: ['Proximity fuse', 'Rockets set off targets from further away, with no extra damage to the town.', 3],
+  ammo: ['Deeper magazine', 'Two more rockets every mission.', 4],
+  focus: ['Steady nerves', 'Time slows down more during the dive.', 2],
+  fuel: ['Bigger steering tank', 'More fuel for steering each rocket onto its target.', 3],
+  spotter: ['Forward observer', 'The landing band is narrower, so you know better where a shot will fall.', 2],
+  steady: ['Steady pressure', 'Force builds more slowly, so it is easier to stop on the mark.', 2],
+};
+const has = k => gear[k] || 0, divePace = () => Math.min(.78, .55 + .05 * (level - 1)) * .85 ** has('focus'), fuelTank = () => .3 + has('fuel') * .12, trigger = () => Sim.TRIGGER + has('fuse') * .9, standing = () => 1 - S.townLost / S.town, chargeTime = () => 4 * 1.3 ** has('steady');
+function best(v) { try { const b = Number(localStorage.getItem('iron-siege-best')) || 0; if (v > b) localStorage.setItem('iron-siege-best', v); return Math.max(b, v); } catch (e) { return v; } }
+const left = () => S.targets.filter(t => t.alive).length;
+const signed = n => (n < 0 ? '\u2212' : '') + Math.abs(n);
+function hud() {
+  [...$('rockets').children].forEach((e, i) => e.classList.toggle('used', i >= ammo));
+  [...$('targets').children].forEach((e, i) => e.classList.toggle('done', i >= left()));
+  $('score').textContent = signed(score); $('streak').textContent = streak > 1 ? '\u00d7' + Math.min(5, streak) : '';
+  $('town').textContent = `Town standing: ${Math.floor(standing() * 100)}%`; $('mission').textContent = `Mission ${level}: hit the red targets`;
+}
+function newGame() {
+  const n = Math.min(3 + level, 7); Sim.newMap(n, level < 2 ? 0 : level < 4 ? 1 : 2); blocks.count = ink.count = S.n; ammo = n + Math.max(3, 7 - level) + has('ammo') * 2; aim = null; ghost.count = 0; lastAng = null; seen = []; phase = rnd(0, 6.28); $('last').style.display = 'none'; kills = drift = 0; pace = 1; zoomed = 0;
+  for (const [id, k] of [['rockets', ammo], ['targets', n]]) $(id).replaceChildren(...Array.from({ length: k }, () => document.createElement('i')));
+  drawArrows();
+  for (let i = 0; i < S.n; i++) { S.dirty.add(i); blocks.setColorAt(i, C.set(Sim.color[i]).multiplyScalar(rnd(.93, 1.04))); }
+  blocks.instanceColor.needsUpdate = true; syncBlocks();
+  for (const p of P) p.t = p.life;
+  mode = 'aim'; charge = null; rockets = []; recoil = shake = 0; shadowDue = true; $('over').style.display = 'none'; hud(); wake();
+}
+function finish(win) {
+  mode = 'over'; const spare = win ? ammo * SPARE : 0, care = win ? Math.round(Math.max(0, standing() - .75) * 4 * CARE / 10) * 10 : 0; score += spare + care; hud();
+  const b = best(score), cards = $('cards'); cards.replaceChildren();
+  $('oh').textContent = win ? 'All targets destroyed' : 'Out of rockets';
+  $('op').textContent = win ? (care ? `+${care} for leaving ${Math.floor(standing() * 100)}% of the town standing. ` : `Only ${Math.floor(standing() * 100)}% of the town is standing, so no care bonus. `) + (spare ? `+${spare} for ${ammo} unused ${ammo === 1 ? 'rocket' : 'rockets'}. ` : '') + (Object.keys(UPGRADES).some(k => has(k) < UPGRADES[k][2]) ? 'Pick an upgrade for the next mission.' : 'You own every upgrade.') : `${left()} ${left() === 1 ? 'target' : 'targets'} still standing. Score ${signed(score)}, best ${signed(b)}.`;
+  const next = k => { if (mode !== 'over') return; if (win) { level++; if (k) gear[k] = has(k) + 1; } else { level = 1; score = streak = 0; gear = {}; } newGame(); };
+  const open = win ? Object.keys(UPGRADES).filter(k => has(k) < UPGRADES[k][2]).sort(() => Math.random() - .5).slice(0, 3) : [];
+  for (const k of open) {
+    const e = document.createElement('button'), t = document.createElement('strong'); e.className = 'card'; t.textContent = UPGRADES[k][0]; e.append(t, UPGRADES[k][1]); e.onclick = () => next(k); cards.append(e);
+  }
+  $('ob').style.display = open.length ? 'none' : ''; $('ob').textContent = win ? 'Next mission' : 'Start over'; $('ob').onclick = () => next();
+  $('over').style.display = 'grid'; (cards.firstChild || $('ob')).focus();
+}
+function fire() {
+  if (mode !== 'aim' || charge === null) return;
+  lastAng = ang; shotTown = S.townLost;
+  const rocket = Sim.launch(charge, ang); rocket.fuel = fuelTank(); path.length = 0; rockets = [rocket]; $('last').style.cssText = `display:block;left:${charge * 100}%`; charge = null; kills = 0; ammo--; mode = 'flight'; recoil = 1.6; hud(); sound(1500, 120, .9, .25);
+  const c = Math.cos(ang), s = Math.sin(ang);
+  for (let i = 0; i < 12; i++) puff(rocket.x - c * 15, rocket.y - s * 15, rnd(-1, 1), -c * rnd(4, 16), -s * rnd(4, 16) + rnd(-1, 3), rnd(-3, 3), rnd(.5, 1.1), rnd(.8, 1.7), i < 5 ? 1 : 0);
+  wake();
+}
+function abort() { // self-destruct: costs the rocket, spares the town, keeps the streak
+  if (mode !== 'flight' || !rockets.length) return;
+  const r = rockets[0]; path.push(r.x, r.y); setGhost(); rockets = []; aim = null; mode = 'settle'; wait = .9;
+  for (let i = 0; i < 26; i++) { const a = rnd(0, 6.28), v = rnd(5, 24); puff(r.x, r.y, 0, Math.cos(a) * v, Math.sin(a) * v, rnd(-4, 6), rnd(.4, 1.1), rnd(1, 2.4), 1); }
+  sound(900, 90, .8, .35); popup(r.x, r.y - 14, 'Blown up safely', false); hud();
+}
+function popup(x, y, text, good) {
+  const p = V(x, y + 20, 0).project(camera), e = $('pop'); e.textContent = text; e.style.color = good ? '#ffb02e' : '#f4e6c3';
+  const px = Math.min(innerWidth - 150, Math.max(150, (p.x + 1) / 2 * innerWidth)), py = Math.max(150, (1 - p.y) / 2 * innerHeight), at = d => `translate(${px}px,${py + d}px) translate(-50%,-50%)`;
+  e.getAnimations().forEach(a => a.cancel());
+  e.animate([{ transform: at(calm ? 0 : 14), opacity: 0 }, { transform: at(0), opacity: 1, offset: .12 }, { transform: at(0), opacity: 1, offset: .75 }, { transform: at(0), opacity: 0 }], { duration: 1700, easing: 'ease-out' });
+}
+function boom(x, y, r, chain) {
+  if (!chain) { path.push(x, y); seen.push(x); setGhost(); }
+  const { fell, hits } = Sim.explode(x, y, r, chain ? r + 2 : trigger()), clean = !chain && S.townLost === shotTown && !S.pending.length;
+  if (hits) {
+    if (!kills) streak++;
+    kills += hits; const mult = Math.min(5, streak), pts = hits * (clean ? CLEAN : HIT) * mult; score += pts; chime(streak + kills);
+    popup(x, y, (kills > 1 ? (['Double', 'Triple', 'Quadruple'][kills - 2] || 'Massive') + ' kill +' : clean ? 'Clean hit +' : 'Hit +') + pts, true);
+  }
+  drawArrows(); wait = kills ? 1.7 : 1.2; if (!calm) shake = Math.min(2.2, shake + r * .14); hud();
+  const k = Math.max(.8, r / 6.5);
+  for (let i = 0; i < 20 + 12 * k; i++) { const a = rnd(0, 6.28), v = rnd(4, 22) * k; puff(x, y + .5, rnd(0, 2), Math.cos(a) * v * 1.5, Math.abs(Math.sin(a)) * v * 1.5 + 3, rnd(-3, 8), rnd(.6, 1.7), rnd(1.6, 4.2) * Math.sqrt(k), 1); }
+  sound(700 / k, 40, 1.5, .6); if (fell > 25) sound(260, 50, 2, .4);
+}
+function tick() { // one fixed step
+  for (let i = rockets.length - 1; i >= 0; i--) { const r = rockets[i]; path.push(r.x, r.y); thrust = Sim.steer(r, steerKey()) ? steerKey() : 0; if (Sim.stepRocket(r)) { rockets.splice(i, 1); focus.set(r.x, r.y, 0); boom(r.x, r.y, Sim.BLAST); } }
+  for (let i = S.pending.length - 1; i >= 0; i--) { const p = S.pending[i]; if ((p.t -= Sim.DT) <= 0) { S.pending.splice(i, 1); focus.set(p.x, p.y, 0); boom(p.x, p.y, p.r, true); } }
+  if (mode === 'flight' && !rockets.length && !S.pending.length) { // the whole shot has played out
+    mode = 'settle';
+    if (!kills) { const cost = S.townLost > shotTown ? MISS : 0; streak = 0; score -= cost; const t = S.targets.filter(t => t.alive).sort((a, b) => Math.abs(a.x - focus.x) - Math.abs(b.x - focus.x))[0];
+      popup(focus.x, focus.y, (focus.x < t.x ? 'Too short' : 'Too long') + (cost ? ' ' + signed(-cost) : ''), false); hud(); }
+  }
+  if (S.active.length) { Sim.stepDebris(); if (!S.active.length) shadowDue = true; }
+}
+function moveShips(dt) { // airships change position between shots
+  drift += dt; if (drift < .028) return; drift = 0;
+  let moved = false, pending = false;
+  for (const t of S.targets) if (t.alive && t.goal) { const d = Math.sign(t.goal); Sim.moveShip(t, d); t.goal -= d; moved = true; if (t.goal) pending = true; }
+  if (moved) drawArrows(); if (moved && !pending) { Sim.dropLoose(); shadowDue = true; }
+}
+const shipsMoving = () => S.targets.some(t => t.alive && t.goal);
+function update(dt) {
+  if (charge !== null) { charge += dt / chargeTime(); if (charge >= 1) { charge = 1; fire(); } }
+  else if (mode === 'aim') {
+    const up = held.ArrowUp || held.w, down = held.ArrowDown || held.s;
+    ang = Math.min(Sim.ANG_MAX, Math.max(Sim.ANG_MIN, ang + ((up ? 1 : 0) - (down ? 1 : 0)) * .7 * (held.Shift ? .2 : 1) * dt));
+  }
+  if (mode === 'settle' && (wait -= dt) <= 0) { if (!left()) finish(true); else if (!ammo) finish(false); else { mode = 'aim'; for (const t of S.targets) if (t.ship && t.alive) t.goal = Math.round(Math.min(200, Math.max(40, t.x + (Math.random() < .5 ? -1 : 1) * rnd(16, 40))) - t.x); } }
+  if (shipsMoving()) moveShips(dt);
+  const smoke = rockets.length && (trail += dt * pace) > .03; if (smoke) trail = 0;
+  rocketMeshes.forEach((m, i) => {
+    const r = rockets[i]; m.visible = !!r; if (!r) return;
+    m.position.set(r.x, r.y, 0); m.rotation.z = Math.atan2(r.vy, r.vx); m.scale.setScalar(1.7);
+    if (thrust && Math.random() < .6) puff(r.x - thrust * 2, r.y, 0, -thrust * rnd(14, 24), rnd(-3, 3), rnd(-2, 2), .35, 1.1, 1);
+    if (smoke) { const v = Math.hypot(r.vx, r.vy); puff(r.x - r.vx / v * 2, r.y - r.vy / v * 2, 0, rnd(-1, 1), rnd(-1, 1), 0, .9, 1.4, 1); }
+  });
+  // once the rocket tips over: show where it is heading, slow time, and close in like a scope
+  const diving = rockets[0] && rockets[0].vy < 0; aim = diving ? Sim.track(rockets[0], guide, trigger()) : null;
+  const close = aim && aim.t < 1.5;
+  if (close) { const k = zoomed < .05 ? 1 : Math.min(1, dt * 8); focus.x += (aim.x - focus.x) * k; focus.y += (aim.y + 12 - focus.y) * k; }
+  pace = close ? divePace() : diving ? 1 : mode === 'flight' ? 1.25 : 1;
+  const lean = !calm && (close || (kills && (mode === 'flight' || (mode === 'settle' && wait > .7)))) ? 1 : 0;
+  zoomed += (lean - zoomed) * Math.min(1, dt * 5); if (!lean && zoomed < .004) zoomed = 0;
+  for (let i = 0; i < S.dust.length; i += 3) puff(S.dust[i], S.dust[i + 1], S.dust[i + 2], rnd(-2, 2), rnd(1, 3), 1, .9, 1.2, 0);
+  S.dust.length = 0;
+  recoil = recoil < .02 ? 0 : recoil * Math.max(0, 1 - 6 * dt); shake = shake < .02 ? 0 : shake * Math.max(0, 1 - 6 * dt);
+  stepPuffs(dt * pace); syncBlocks();
+  launcher.rotation.z = ang; launcher.children[0].position.x = -recoil;
+  drawAim(); drawGuide(); const fill = rockets[0] ? Math.max(0, rockets[0].fuel / fuelTank()) : charge || 0; $('ffill').style.clipPath = `inset(0 ${100 - fill * 100}% 0 0)`; $('last').style.visibility = rockets[0] ? 'hidden' : 'visible';
+  lookNow.set(focus.x, Math.max(focus.y, look.y * .52), 0).lerpVectors(look, lookNow, zoomed);
+  camera.position.copy(home).sub(look).multiplyScalar(1 - .48 * zoomed).add(lookNow); camera.lookAt(lookNow);
+  const flying = mode === 'flight' && rockets.length > 0;
+  drawGhostLabel();
+  const hint = flying ? 1 : charge !== null ? 2 : 0;
+  if (hint !== hintNow) { hintNow = hint; $('karrows').textContent = flying ? '← →' : '↑ ↓'; $('kmove').textContent = flying ? 'steer the dive' : 'tilt launcher'; $('kshift').style.display = flying ? 'none' : ''; $('kspace').textContent = ['Hold Space', 'Space', 'Release'][hint]; $('kdo').textContent = ['force, release to fire', 'blow it up in the air', 'when the band covers a target'][hint]; }
+  if (shake) { camera.position.x += rnd(-shake, shake); camera.position.y += rnd(-shake, shake); }
+}
+let hintNow = 0, thrust = 0;
+const aimKey = () => mode === 'aim' && ['ArrowUp', 'ArrowDown', 'w', 's'].some(k => held[k]);
+const busy = () => rockets.length || S.pending.length || zoomed || shipsMoving() || S.active.length || livePuffs || recoil || shake || mode === 'settle' || charge !== null || aimKey();
+
+// ---------- frame loop: sleeps whenever nothing moves ----------
+let raf = 0, last = 0, acc = 0, slow = 0, count = 0, awful = 0, dead = false;
+function wake() { if (!raf && !dead && !document.hidden) { last = 0; raf = requestAnimationFrame(frame); } }
+function halt(text) { dead = true; cancelAnimationFrame(raf); raf = 0; $('oh').textContent = 'Game stopped'; $('op').textContent = text; $('ob').textContent = 'Reload'; $('ob').onclick = () => location.reload(); $('over').style.display = 'grid'; }
+// three.js skips uploading changed block data on the frame after a shadow redraw; a fresh frame number prevents that
+function draw() { renderer.info.render.frame++; renderer.render(scene, camera); }
+function frame(now) {
+  raf = 0;
+  if (dead || document.hidden) return;
+  const gap = last ? now - last : 16.7;
+  if (gap < 14) { raf = requestAnimationFrame(frame); return; }
+  if (last) {
+    slow += gap; awful = gap > 400 ? awful + 1 : 0;
+    if (awful >= 5) return halt('Graphics were running too slowly on this computer, so the game shut itself down.');
+    if (++count === 30) { if (slow / 30 > 26 && quality > .5) { quality *= .75; resize(); } slow = count = 0; }
+  }
+  last = now;
+  const dt = Math.min(gap / 1000, .05);
+  acc = Math.min(acc + dt * pace, .05); while (acc >= Sim.DT) { acc -= Sim.DT; tick(); }
+  update(dt);
+  if (shadowDue) { shadowDue = false; renderer.shadowMap.needsUpdate = true; }
+  draw();
+  if (busy() || shadowDue) raf = raf || requestAnimationFrame(frame);
+}
+renderer.domElement.addEventListener('webglcontextlost', e => { e.preventDefault(); halt('The browser lost its graphics connection.'); });
+const steerKey = () => (held.ArrowRight || held.d ? 1 : 0) - (held.ArrowLeft || held.a ? 1 : 0);
+const name = e => e.key.length === 1 ? e.key.toLowerCase() : e.key;
+addEventListener('keydown', e => {
+  if (e.metaKey || e.ctrlKey || e.altKey) return;
+  if (e.key.startsWith('Arrow') || (e.key === ' ' && mode !== 'over')) e.preventDefault();
+  held[name(e)] = true; if (e.key === ' ' && !e.repeat) { if (mode === 'aim' && charge === null) charge = 0; else abort(); } wake();
+});
+addEventListener('keyup', e => { held[name(e)] = false; if (e.key === ' ') fire(); wake(); });
+addEventListener('blur', () => { for (const k in held) held[k] = false; charge = null; wake(); });
+document.addEventListener('visibilitychange', wake);
+addEventListener('resize', resize);
+newGame(); resize();
+</script>
+</body>
+</html>
