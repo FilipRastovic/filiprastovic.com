@@ -1,0 +1,132 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="robots" content="noindex, nofollow, noarchive">
+<meta name="googlebot" content="noindex, nofollow">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Practice plan</title>
+<style>
+:root{--bg:#f3f1ea;--ink:#1d2320;--dim:#59625c;--line:#cbcabf;--hot:#0b6b4a;--on:#fff;--soft:#e2e8dd}
+@media(prefers-color-scheme:dark){:root{--bg:#151a18;--ink:#eceee6;--dim:#a0aaa3;--line:#343c38;--hot:#6fd3a4;--on:#10201a;--soft:#1f2925}}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:18px/1.5 "Avenir Next",Avenir,"Segoe UI",system-ui,sans-serif}
+main{max-width:920px;margin:0 auto;padding:32px 20px 64px}
+h1{font-size:34px;line-height:1.15;margin:0 0 4px}
+h2{font-size:23px;margin:48px 0 10px}
+p{margin:0 0 12px;max-width:65ch}.dim{color:var(--dim)}
+.player{background:var(--soft);border-radius:12px;padding:22px 24px;margin:24px 0 20px;display:grid;grid-template-columns:auto 1fr;gap:8px 28px;align-items:center}
+#clock{font-size:76px;line-height:1;font-weight:600;font-variant-numeric:tabular-nums}
+#now{font-size:21px;font-weight:600;margin:0}#nowsound{margin:2px 0 0}
+.btns{grid-column:1/-1;display:flex;flex-wrap:wrap;gap:10px;margin-top:8px}
+button{font:inherit;font-weight:600;color:var(--ink);background:none;border:1.5px solid var(--dim);border-radius:8px;padding:9px 18px;cursor:pointer}
+#go{background:var(--hot);border-color:var(--hot);color:var(--on);min-width:112px}
+button:focus-visible{outline:3px solid var(--hot);outline-offset:2px}
+ol,ul{margin:0;padding:0;list-style:none}
+:is(#steps,#songs) button{display:grid;grid-template-columns:70px 1fr 190px;gap:16px;width:100%;text-align:left;font-weight:400;border:0;border-top:1px solid var(--line);border-radius:0;padding:14px 10px}
+:is(#steps,#songs) button:hover{background:var(--soft)}
+:is(#steps,#songs) [aria-current] button{background:var(--soft);box-shadow:inset 0 0 0 2px var(--hot)}
+#steps .done .what{color:var(--dim);text-decoration:line-through}
+.min{font-weight:600;white-space:nowrap}.snd{color:var(--hot);font-weight:600}
+#week li{display:grid;grid-template-columns:70px 1fr 190px;gap:16px;border-top:1px solid var(--line);padding:12px 10px}
+#week .today{background:var(--soft)}#week .today .min::after{content:" today";display:block;font-size:14px;color:var(--hot)}
+#songs .links{margin-left:96px}#songs a{display:inline-block;margin:0 24px 12px 0;color:var(--hot)}#songs b{display:block}#songs .snd span{display:block;font-weight:400;color:var(--dim)}
+@media(max-width:640px){#songs .links{margin-left:80px}}
+.rules li{border-top:1px solid var(--line);padding:12px 10px}
+@media(max-width:640px){.player{grid-template-columns:1fr}#clock{font-size:64px}:is(#steps,#songs) button,#week li{grid-template-columns:58px 1fr;gap:4px 12px}.snd{grid-column:2}}
+@media print{.player{display:none}main{padding:0}body{font-size:13px;background:#fff;color:#000}h2{margin-top:20px}}
+</style>
+</head>
+<body><main>
+<h1>Practice plan</h1>
+<p class="dim">20 minutes a day, then 10 minutes on songs from the setlist.</p>
+
+<section class="player" aria-label="Timer">
+  <div id="clock" role="timer">3:00</div>
+  <div><p id="now"></p><p id="nowsound" class="snd"></p></div>
+  <div class="btns"><button id="go">Start</button><button id="next">Next</button><button id="reset">Start over</button></div>
+</section>
+<p class="dim">Space bar starts and pauses. It beeps after each part and moves to the next one. Click any part to jump to it.</p>
+
+<h2>Every day, 20 minutes</h2>
+<ol id="steps"></ol>
+<p class="dim" style="margin-top:12px">Short on time? Do only the first two parts. Eight minutes every day beats an hour on Sunday.</p>
+
+<h2>Our setlist</h2>
+<p class="dim">Drums on the GP-200: Reggae 1 or 2 for the skanks, Surf Rock for Misirlou, Punk 1 to 4 for the Ramones, Heavy Metal 1 or 2 for Holy Diver, Funk 1 to 4 for E7 and Fresh, Swing for Hit the Road Jack. Metronome for Sedam osmina.</p>
+<p class="dim">Click a song to put 5 minutes on the timer. The second sound is for rehearsal, through the Fender.</p>
+<ol id="songs"></ol>
+
+<h2>10 extra minutes</h2>
+<ul id="week"></ul>
+
+<h2>Four rules</h2>
+<ul class="rules">
+<li><b>Echo sounds:</b> set the patch tempo to match the drums, or the echoes will fight your rhythm.</li>
+<li><b>Drums or click:</b> drums for reggae, funk and dub. Metronome for learning new or fast parts, then switch to drums.</li>
+<li><b>Speed:</b> go up 3 to 5 BPM only after two clean minutes in a row.</li>
+<li><b>Record one minute every Thursday:</b> are the chops equally short, and are you rushing?</li>
+</ul>
+
+<h2>The day before rehearsal</h2>
+<p>Do the daily session through the Fender with the rehearsal sounds, and sort out the volumes before the band is there:</p>
+<p class="snd">SKANK R 02‑B, FUNK R 02‑A, MARLEY SKANK R 03‑C, TUBBY ECHO R 06‑A</p>
+</main>
+<script>
+const S=[
+[3,'Mute the strings and strum only the "and" of each beat. Reggae 1 at 70 BPM.','SKANK 01‑B'],
+[5,'Same, with Am and G, two bars each. Make every chop equally short.','SKANK 01‑B'],
+[4,'Reggae 2 at 80 BPM, same chords. Leave out a chop here and there without losing your place.','MARLEY SKANK 03‑A'],
+[4,'Funk 1 at 85 BPM. Keep your hand moving in 16ths, mostly muted, and let only a few hits ring.','FUNK 01‑A'],
+[4,'Dub: play one chop, then leave space for the echo to answer.','TUBBY ECHO 05‑A']];
+const SONGS=[
+['Rege skank','Am, G. Equal, short chops on every "and".','MARLEY SKANK 03‑A','MARLEY SKANK R 03‑C','videos/rege-skank-best.mp3'],
+['Thievery Corporation: Sound the Alarm','Dm, Am, reggae skank. Practise the change until the chop never pauses.','THIEVERY 2 07‑B','THIEVERY 2 R 07‑D'],
+['Sedam osmina','Count to seven out loud and tap your foot on the 1 before you play.','Your pick','','videos/0b-sedam-osmina.mp4'],
+['Letnji je dan','Play along with your own recording.','Your pick','','videos/3-letnji-je-dan.mp4'],
+['Naxatras: I Am the Beyonder','Slow and spacious. Stay behind the beat and let notes ring.','TAME PHASE 08‑B','TAME PHASE R 08‑D'],
+['Dick Dale: Misirlou','Fast tremolo picking on one string. Start at half speed with a loose wrist.','SURF 08‑A','SURF R 08‑C'],
+['Funky groove in E7','Hand always moving in 16ths. Mute most of them.','FUNK 01‑A','FUNK R 02‑A'],
+['Rage Against the Machine: Bombtrack','Lock the riff to the drums. The gaps matter as much as the notes.','RAGE RIFF 11‑C','DIST R 09‑C'],
+['Ramones: Blitzkrieg Bop','Downstrokes only. Slow down before you start using upstrokes.','DIST 09‑A','DIST R 09‑C'],
+['Ramones: Judy Is a Punk','Downstrokes only. Play it straight after Blitzkrieg Bop for stamina.','DIST 09‑A','DIST R 09‑C'],
+['Dio: Holy Diver (inspired)','Tight palm mutes, steady and heavy, no rushing.','MAIDEN RHYTHM 12‑A','DIST R 09‑C','videos/r29nov-holy-diver.m4a'],
+['Kool & the Gang: Fresh','Muted 16ths first, then add the notes. Start at 85 BPM and work up to the speed of the original.','FUNK 01‑A','FUNK R 02‑A'],
+['Hit the Road Jack','Am, G, F, E, over and over. Short chops with a swing feel. Check the key against your recording.','MARLEY SKANK 03‑A','MARLEY SKANK R 03‑C','videos/r5dec-hit-the-road-jack.m4a']];
+const YT={'Thievery Corporation: Sound the Alarm':'bf_ClunEL84','Naxatras: I Am the Beyonder':'JC4XpHEd35M','Dick Dale: Misirlou':'MXB6T55oytE','Rage Against the Machine: Bombtrack':'MUaL1FnotRQ','Ramones: Blitzkrieg Bop':'skdE0KAFCEA','Ramones: Judy Is a Punk':'MXcjg9o9HJ8','Dio: Holy Diver (inspired)':'2lvs2FzF64o','Kool & the Gang: Fresh':'sTJ1XwGDcA4','Hit the Road Jack':'uSiHqxgE2d0'};
+const N=S.length;SONGS.forEach(g=>S.push([5,g[0]+'. '+g[1],g[2]+(g[3]?' / '+g[3]:'')]));
+const W=[
+['Mon',1,'Rege skank, then Sound the Alarm.','MARLEY SKANK 03‑A, THIEVERY 2 07‑B'],
+['Tue',2,'Funky groove in E7: invent 4 different 16th patterns. Then Fresh.','FUNK 01‑A'],
+['Wed',3,'Sedam osmina, then Letnji je dan.','Your pick'],
+['Thu',4,"Rege skank at 92 BPM, your band's tempo, 5 minutes without stopping. Then I Am the Beyonder.",'DUB ECHO 04‑A, TAME PHASE 08‑B'],
+['Fri',5,'Bombtrack, then Holy Diver.','RAGE RIFF 11‑C, MAIDEN RHYTHM 12‑A'],
+['Sat',6,'Misirlou, then both Ramones songs in a row.','SURF 08‑A, DIST 09‑A'],
+['Sun',0,'Hit the Road Jack, then rest or play the whole setlist top to bottom.','MARLEY SKANK 03‑A']];
+const $=i=>document.getElementById(i);
+let cur=0,left=S[0][0]*60,end=0,tick=null,ac=null,fin=false;
+$('songs').innerHTML=SONGS.map((g,i)=>`<li><button data-i="${N+i}"><span class="min">${i+1}</span><span class="what"><b>${g[0]}</b>${g[1]}</span><span class="snd">${g[2]}<span>${g[3]}</span></span></button><div class="links">${YT[g[0]]?`<a href="https://www.youtube.com/watch?v=${YT[g[0]]}" target="_blank" rel="noopener">Original on YouTube</a>`:''}${g[4]?`<a href="${g[4]}" target="_blank">Your recording</a>`:''}</div></li>`).join('');
+$('steps').innerHTML=S.slice(0,N).map((s,i)=>`<li><button data-i="${i}"><span class="min">${s[0]} min</span><span class="what">${s[1]}</span><span class="snd">${s[2]}</span></button></li>`).join('');
+$('week').innerHTML=W.map(w=>`<li class="${new Date().getDay()===w[1]?'today':''}"><span class="min">${w[0]}</span><span>${w[2]}</span><span class="snd">${w[3]}</span></li>`).join('');
+function draw(){
+  const t=Math.max(0,Math.ceil(left));
+  $('clock').textContent=Math.floor(t/60)+':'+String(t%60).padStart(2,'0');
+  $('now').textContent=fin?(cur<N?'Done. Now pick a song from the setlist.':'Done. Nice work.'):S[cur][1];
+  $('nowsound').textContent=fin?'':S[cur][2];
+  $('go').textContent=tick?'Pause':fin?'Again':'Start';
+  [...$('steps').children,...$('songs').children].forEach((li,i)=>{li.classList.toggle('done',i<N&&cur<N&&(fin||i<cur));!fin&&i===cur?li.setAttribute('aria-current','step'):li.removeAttribute('aria-current')});
+}
+function beep(n){if(!ac)return;for(let k=0;k<n;k++){const o=ac.createOscillator(),g=ac.createGain(),t=ac.currentTime+k*.3;o.frequency.value=880;g.gain.setValueAtTime(.25,t);g.gain.exponentialRampToValueAtTime(.001,t+.22);o.connect(g).connect(ac.destination);o.start(t);o.stop(t+.23)}}
+function stop(){clearInterval(tick);tick=null}
+function run(){ac=ac||new (window.AudioContext||window.webkitAudioContext)();ac.resume();end=Date.now()+left*1000;tick=setInterval(step,200)}
+function step(){left=(end-Date.now())/1000;if(left<=0)advance(true);draw()}
+function advance(b){const was=!!tick;stop();if(cur<N-1){cur++;left=S[cur][0]*60;if(b)beep(2);if(was)run()}else{fin=true;left=0;if(b)beep(4)}draw()}
+function jump(i){const was=!!tick;stop();fin=false;cur=i;left=S[i][0]*60;if(was)run();draw()}
+function toggle(){if(tick){left=(end-Date.now())/1000;stop()}else{if(fin){fin=false;if(cur<N)cur=0;left=S[cur][0]*60}run()}draw()}
+$('go').onclick=toggle;$('next').onclick=()=>{if(!fin)advance(false)};$('reset').onclick=()=>{stop();jump(0)};
+$('steps').onclick=$('songs').onclick=e=>{const b=e.target.closest('button');if(b)jump(+b.dataset.i)};
+document.addEventListener('keydown',e=>{if(e.code==='Space'){e.preventDefault();if(!e.repeat)toggle()}});
+document.addEventListener('keyup',e=>{if(e.code==='Space')e.preventDefault()});
+draw();
+</script>
+</body></html>
