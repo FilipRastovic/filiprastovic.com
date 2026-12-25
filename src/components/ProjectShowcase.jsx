@@ -27,7 +27,7 @@ const projects = [
     cover: 'rezonanca',
     label: 'Rezonanca',
     type: 'Generative art',
-    description: 'Art prints where every piece is written in JavaScript, then printed in Novi Sad.',
+    description: 'Art prints where every piece is written in JavaScript, then printed on demand and shipped worldwide.',
   },
   {
     href: 'https://www.newgrounds.com/portal/view/713592',
