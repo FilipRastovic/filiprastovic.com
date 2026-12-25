@@ -52,6 +52,7 @@ const groups = [
       { name: 'Figma', tag: 'UI design' },
       { name: 'Photoshop', tag: 'Design' },
       { name: 'Cinema 4D', tag: '3D · Octane' },
+      { name: 'Three.js', tag: 'WebGL · 3D web' },
     ],
   },
 ]

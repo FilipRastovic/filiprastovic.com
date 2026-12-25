@@ -22,7 +22,7 @@ export default function MediaSection() {
     <section id="media" ref={sectionRef} style={{ marginBottom: '5rem' }}>
       <SectionLabel>Mentions in Media</SectionLabel>
       <p style={{ fontSize: '17px', color: colors.textMuted, marginBottom: '1.5rem', fontStyle: 'italic' }}>
-        I used to do 3D art a bit - it got kind of viral. Got offers from Google &amp; Microsoft.
+        I used to do 3D art a bit - it got kind of viral. Got offers from Google &amp; Microsoft. These days I also build interactive 3D scenes for the web with Three.js.
       </p>
       <Animator root active={inView} manager="stagger" combine>
         <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(min(300px, 100%), 1fr))', gap: '1rem' }}>

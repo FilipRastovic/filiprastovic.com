@@ -26,7 +26,7 @@ export default function ArtSection() {
     <section id="art" ref={sectionRef} style={{ marginBottom: '5rem' }}>
       <SectionLabel>3D Art</SectionLabel>
       <p style={{ fontSize: '17px', lineHeight: 1.8, color: colors.textMuted, marginBottom: '1.75rem' }}>
-        Rendered in <strong style={{ color: colors.text }}>Cinema 4D</strong> using <strong style={{ color: colors.text }}>Octane Render</strong> from 2020-2023. Google and Microsoft reached out off the back of this work. Traditional lighting &amp; composition throughout - one half lit, the other in shadow. <strong style={{ color: colors.primary }}>Free to download</strong> - if you print it, send me a photo.
+        Rendered in <strong style={{ color: colors.text }}>Cinema 4D</strong> using <strong style={{ color: colors.text }}>Octane Render</strong> from 2020-2023. Google and Microsoft reached out off the back of this work. Traditional lighting &amp; composition throughout - one half lit, the other in shadow. Today I also bring 3D to the browser as real-time Three.js / WebGL scenes. <strong style={{ color: colors.primary }}>Free to download</strong> - if you print it, send me a photo.
       </p>
       <Animator root active={inView} manager="stagger" combine duration={{ stagger: 0.06 }}>
         <div className="photo-grid" style={{ '--grid-min': '220px', '--grid-gap': '1rem' }}>

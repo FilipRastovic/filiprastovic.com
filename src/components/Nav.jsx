@@ -23,6 +23,7 @@ const tickerItems = [
   'Available Remotely',
   'Shopify',
   'AI Agents',
+  'Three.js / WebGL',
   'Custom Ecommerce Integrations',
   'Data Migrations',
   '10+ Years Experience',

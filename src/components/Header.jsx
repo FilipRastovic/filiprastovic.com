@@ -134,7 +134,7 @@ export default function Header() {
         <Animated animated={[fade()]}>
           <p style={{ fontSize: 'clamp(15px, 4vw, 19px)', lineHeight: 1.85, color: colors.text, maxWidth: '720px' }}>
             My name is Filip and this is my personal website where I share my work. It's mostly software, but
-            there's some interesting photos and 3D graphics you'll find if you browse as well. I'm a{' '}
+            there's some interesting photos, 3D graphics and interactive Three.js scenes you'll find if you browse as well. I'm a{' '}
             <strong style={{ color: colors.primary }}>software engineer</strong> from{' '}
             <strong style={{ color: colors.primary }}>Novi Sad, Serbia</strong> with{' '}
             <strong style={{ color: colors.primary }}>10+ years of professional web development experience</strong>.

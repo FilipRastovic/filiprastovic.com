@@ -48,7 +48,7 @@ const projects = [
     cover: '3d-art',
     label: '3D Art Portfolio',
     type: '3D art',
-    description: 'Cinema 4D renders and 3D artwork.',
+    description: 'Cinema 4D renders, 3D artwork and interactive Three.js / WebGL scenes.',
   },
   {
     href: 'https://filiprastovic.itch.io/leap-of-faith',
