@@ -81,6 +81,7 @@ const S=[
 [4,'Dub: play one chop, then leave space for the echo to answer.','TUBBY ECHO 05‑A']];
 const SONGS=[
 ['Rege skank','Am, G. Equal, short chops on every "and".','MARLEY SKANK 03‑A','MARLEY SKANK R 03‑C','/band-setlist/videos/rege-skank-best.mp3'],
+['Ska','A, D, E, all major. Short upstrokes on every "and", top strings only, fretting hand lets go right after each chop. Start at 110 BPM and work up to 140.','SHORT CHOP 03‑B','SHORT CHOP R 03‑D'],
 ['Thievery Corporation: Sound the Alarm','Dm, Am, reggae skank. Practise the change until the chop never pauses.','THIEVERY 2 07‑B','THIEVERY 2 R 07‑D'],
 ['Sedam osmina','Count to seven out loud and tap your foot on the 1 before you play.','Your pick','','/band-setlist/videos/0b-sedam-osmina.mp4'],
 ['Letnji je dan','Play along with your own recording.','Your pick','','/band-setlist/videos/3-letnji-je-dan.mp4'],
@@ -92,8 +93,13 @@ const SONGS=[
 ['Ramones: Judy Is a Punk','Downstrokes only. Play it straight after Blitzkrieg Bop for stamina.','DIST 09‑A','DIST R 09‑C'],
 ['Dio: Holy Diver (inspired)','Tight palm mutes, steady and heavy, no rushing.','MAIDEN RHYTHM 12‑A','DIST R 09‑C','/band-setlist/videos/r29nov-holy-diver.m4a'],
 ['Kool & the Gang: Fresh','Muted 16ths first, then add the notes. Start at 85 BPM and work up to the speed of the original.','FUNK 01‑A','FUNK R 02‑A'],
+['Ljuti Načos Ajs Nigrutin','Ska. Fast, short upstroke chops on every "and". Keep them bright and tight with the drums.','SKANK 01‑B','SKANK R 02‑B','/band-setlist/videos/r5dec-a01.m4a','/band-setlist/videos/r17dec-01.m4a',['5 Dec','17 Dec']],
+['Smrt autoriteta: Mi smo najjači (riff)','Lock the riff with the drums. Play along with the clip.','Your pick','','/band-setlist/videos/r22nov-clip.mp4','/band-setlist/videos/4-najjaci.mp4',['22 Nov','24 Oct']],
+['Heavy effects on synth','Jam from 5 Dec with Alex, Srdjan and Ivan. Heavy effects, lots of space.','Your pick','','/band-setlist/videos/r5dec-c-jam.m4a'],
+['Alex solo','Play along with the clip. Keep the rhythm steady under the solo.','Your pick','','/band-setlist/videos/r14nov-clip-2.mp4'],
 ['Hit the Road Jack','Am, G, F, E, over and over. Short chops with a swing feel. Check the key against your recording.','MARLEY SKANK 03‑A','MARLEY SKANK R 03‑C','/band-setlist/videos/r5dec-hit-the-road-jack.m4a']];
 const YT={'Thievery Corporation: Sound the Alarm':'bf_ClunEL84','Naxatras: I Am the Beyonder':'JC4XpHEd35M','Dick Dale: Misirlou':'MXB6T55oytE','Rage Against the Machine: Bombtrack':'MUaL1FnotRQ','Ramones: Blitzkrieg Bop':'skdE0KAFCEA','Ramones: Judy Is a Punk':'MXcjg9o9HJ8','Dio: Holy Diver (inspired)':'2lvs2FzF64o','Kool & the Gang: Fresh':'sTJ1XwGDcA4','Hit the Road Jack':'uSiHqxgE2d0'};
+const LIVE={'Ramones: Blitzkrieg Bop':'/band-setlist/videos/r26dec-b-14m49.m4a','Ramones: Judy Is a Punk':'/band-setlist/videos/r26dec-b-17m31.m4a','Kool & the Gang: Fresh':'/band-setlist/videos/r26dec-b-23m04.m4a','Letnji je dan':'/band-setlist/videos/r26dec-d-00m00.m4a','Naxatras: I Am the Beyonder':'/band-setlist/videos/r26dec-a-34m40.m4a','Dick Dale: Misirlou':'/band-setlist/videos/r26dec-a-40m24.m4a','Funky groove in E7':'/band-setlist/videos/r26dec-a-43m53.m4a','Ljuti Načos Ajs Nigrutin':'/band-setlist/videos/r26dec-c-00m00.m4a','Hit the Road Jack':'/band-setlist/videos/r26dec-b-38m37.m4a'};
 const N=S.length;SONGS.forEach(g=>S.push([5,g[0]+'. '+g[1],g[2]+(g[3]?' / '+g[3]:'')]));
 const W=[
 ['Mon',1,'Rege skank, then Sound the Alarm.','MARLEY SKANK 03‑A, THIEVERY 2 07‑B'],
@@ -105,7 +111,7 @@ const W=[
 ['Sun',0,'Hit the Road Jack, then rest or play the whole setlist top to bottom.','MARLEY SKANK 03‑A']];
 const $=i=>document.getElementById(i);
 let cur=0,left=S[0][0]*60,end=0,tick=null,ac=null,fin=false;
-$('songs').innerHTML=SONGS.map((g,i)=>`<li><button data-i="${N+i}"><span class="min">${i+1}</span><span class="what"><b>${g[0]}</b>${g[1]}</span><span class="snd">${g[2]}<span>${g[3]}</span></span></button><div class="links">${YT[g[0]]?`<a href="https://www.youtube.com/watch?v=${YT[g[0]]}" target="_blank" rel="noopener">Original on YouTube</a>`:''}${g[4]?`<a href="${g[4]}" target="_blank">Your recording</a>`:''}</div></li>`).join('');
+$('songs').innerHTML=SONGS.map((g,i)=>`<li><button data-i="${N+i}"><span class="min">${i+1}</span><span class="what"><b>${g[0]}</b>${g[1]}</span><span class="snd">${g[2]}<span>${g[3]}</span></span></button><div class="links">${YT[g[0]]?`<a href="https://www.youtube.com/watch?v=${YT[g[0]]}" target="_blank" rel="noopener">Original on YouTube</a>`:''}${g[4]?`<a href="${g[4]}" target="_blank">Your recording${g[6]?' ('+g[6][0]+')':''}</a>`:''}${g[5]?`<a href="${g[5]}" target="_blank">Your recording${g[6]?' ('+g[6][1]+')':''}</a>`:''}${LIVE[g[0]]?`<a href="${LIVE[g[0]]}" target="_blank">Rehearsal 26 Dec</a>`:''}</div></li>`).join('');
 $('steps').innerHTML=S.slice(0,N).map((s,i)=>`<li><button data-i="${i}"><span class="min">${s[0]} min</span><span class="what">${s[1]}</span><span class="snd">${s[2]}</span></button></li>`).join('');
 $('week').innerHTML=W.map(w=>`<li class="${new Date().getDay()===w[1]?'today':''}"><span class="min">${w[0]}</span><span>${w[2]}</span><span class="snd">${w[3]}</span></li>`).join('');
 function draw(){
