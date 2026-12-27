@@ -35,6 +35,8 @@ ol,ul{margin:0;padding:0;list-style:none}
 .rules li{border-top:1px solid var(--line);padding:12px 10px}
 @media(max-width:640px){.player{grid-template-columns:1fr}#clock{font-size:64px}:is(#steps,#songs) button,#week li{grid-template-columns:58px 1fr;gap:4px 12px}.snd{grid-column:2}}
 @media print{.player{display:none}main{padding:0}body{font-size:13px;background:#fff;color:#000}h2{margin-top:20px}}
+#reh>li{display:grid;grid-template-columns:70px 1fr;gap:4px 16px;border-top:1px solid var(--line);padding:14px 10px}#reh b{display:block}#reh .min{grid-row:span 3}#reh .clips a{display:inline-block;margin:6px 18px 0 0;color:var(--hot)}
+@media print{#reh .clips{display:none}}
 </style>
 </head>
 <body><main>
@@ -71,6 +73,9 @@ ol,ul{margin:0;padding:0;list-style:none}
 <h2>The day before rehearsal</h2>
 <p>Do the daily session through the Fender with the rehearsal sounds, and sort out the volumes before the band is there:</p>
 <p class="snd">SKANK R 02‑B, FUNK R 02‑A, MARLEY SKANK R 03‑C, TUBBY ECHO R 06‑A</p>
+<h2>Band rehearsal, 100 minutes</h2>
+<p class="dim">Built from the 26 Dec best moments. Each ★ link plays the 44 seconds where that song really worked. Listen to it first, then play the song and aim for that feel.</p>
+<ol id="reh"></ol>
 </main>
 <script>
 const S=[
@@ -133,6 +138,16 @@ $('go').onclick=toggle;$('next').onclick=()=>{if(!fin)advance(false)};$('reset')
 $('steps').onclick=$('songs').onclick=e=>{const b=e.target.closest('button');if(b)jump(+b.dataset.i)};
 document.addEventListener('keydown',e=>{if(e.code==='Space'){e.preventDefault();if(!e.repeat)toggle()}});
 document.addEventListener('keyup',e=>{if(e.code==='Space')e.preventDefault()});
+const B=(f,t,e,l)=>`<a href="${f}#t=${t},${e}" target="_blank">★ ${l}</a>`;
+const R=[
+['0–10','Set up and listen','Sort out volumes with the rehearsal sounds. Then everyone listens to the best moments track once (8:27). That is the target for today.',[['/band-setlist/videos/r26dec-best-moments.m4a',0,507,'Best moments, all 12']]],
+['10–20','Warm up: Funky groove in E7','Lock bass, drums and guitar on the 16th groove. No singing, no solos, just the pocket. Then Fast ska in E7 on the same chord, faster.',[['/band-setlist/videos/r26dec-a-43m53.m4a',44,88,'Funky groove 0:44'],['/band-setlist/videos/r26dec-b-33m14.m4a',20,64,'Fast ska 0:20']]],
+['20–45','Ska and reggae block, our core','Ljuti Načos, Indo grasa, Rege skank / Kosmos at 92 BPM, Hit the Road Jack. Play each one through, then repeat only its best part twice until it feels like the recording.',[['/band-setlist/videos/r26dec-c-00m00.m4a',24,68,'Ljuti Načos 0:24'],['/band-setlist/videos/r26dec-b-04m34.m4a',148,192,'Indo grasa 2:28'],['/band-setlist/videos/r26dec-b-38m37.m4a',268,312,'Hit the Road Jack 4:28']]],
+['45–55','Break','Water, tune up, check the echo tempo matches the drums.',[]],
+['55–70','Punk and funk block','Blitzkrieg Bop straight into Judy Is a Punk (downstrokes only), then Fresh. Start where the best part starts and keep that energy to the end.',[['/band-setlist/videos/r26dec-b-17m31.m4a',44,88,'Judy Is a Punk 0:44'],['/band-setlist/videos/r26dec-b-23m04.m4a',152,196,'Fresh 2:32']]],
+['70–85','Turn jams into songs','Song 2, Song 7, Song 23 and Song 24 have a strong part but no name yet. Pick two. Loop the best part, agree on an intro, how many rounds, and an ending. Give each a name.',[['/band-setlist/videos/r26dec-a-02m41.m4a',24,68,'Song 2 0:24'],['/band-setlist/videos/r26dec-a-20m57.m4a',252,296,'Song 7 4:12'],['/band-setlist/videos/r26dec-b-63m28.m4a',204,248,'Song 23 3:24'],['/band-setlist/videos/r26dec-c-05m02.m4a',96,140,'Song 24 1:36']]],
+['85–100','Run the set and record it','Play the set top to bottom without stopping: I Am the Beyonder, Ljuti Načos, Indo grasa, Fresh, Judy Is a Punk, Hit the Road Jack, plus the two new songs. Record it on a phone and compare with the best moments at home.',[['/band-setlist/videos/r26dec-a-34m40.m4a',144,188,'I Am the Beyonder 2:24']]]];
+$('reh').innerHTML=R.map(r=>`<li><span class="min">${r[0]}<br>min</span><b>${r[1]}</b><span>${r[2]}</span><span class="clips">${r[3].map(c=>B(...c)).join('')}</span></li>`).join('');
 draw();
 </script>
 </body></html>
